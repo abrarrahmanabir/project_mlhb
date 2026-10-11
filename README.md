@@ -68,6 +68,4 @@ The hierarchical command writes:
 
 There are no intermediate checkpoints. Each run records its resolved arguments, input checksum, software versions, hardware information, determinism settings, and relevant environment variables in `run_metadata.json`. Plots are generated only as PNG files.
 
-## Data privacy
 
-The input and result files contain participant identifiers and ages. Keep the GitHub repository private unless the dataset's consent terms and license explicitly permit public redistribution.
