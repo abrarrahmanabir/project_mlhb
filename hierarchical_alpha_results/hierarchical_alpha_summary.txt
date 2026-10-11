@@ -1,0 +1,13 @@
+n_participants: 245
+pooled_alpha_for_nuisance_fit: 0.12903953887908753
+shared_beta: 1.524435018689749
+shared_bias: -0.4827321549597778
+population_beta_shape_a: 0.5376011368670083
+population_beta_shape_b: 3.502971996799305
+population_alpha_mean: 0.1330507131247499
+population_alpha_median: 0.07619180155634199
+population_alpha_sd: 0.15127441774557832
+population_alpha_q10: 0.0033913901730429027
+population_alpha_q25: 0.019129942283471178
+population_alpha_q75: 0.19666586339253078
+population_alpha_q90: 0.35306861294298714

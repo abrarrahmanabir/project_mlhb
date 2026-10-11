@@ -1,0 +1,11 @@
+n_participants: 245
+alpha_mean: 0.2392574816058658
+alpha_median: 0.06754325043436486
+alpha_std: 0.32799869780582264
+alpha_q10: 0.0001
+alpha_q25: 0.00031953442527076387
+alpha_q75: 0.3364210272194539
+alpha_q90: 0.9059794780791551
+alpha_near_lower_bound_n: 61
+alpha_near_upper_bound_n: 22
+beta_near_upper_bound_n: 73
