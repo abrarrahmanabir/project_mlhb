@@ -1,0 +1,56 @@
+{
+  "acceptance_rates_by_chain": [
+    {
+      "alpha": 0.7308755102040851,
+      "beta": 0.43225,
+      "bias": 0.38125,
+      "kappa_alpha": 0.4545,
+      "kappa_phi": 0.45975,
+      "mean_alpha": 0.448,
+      "mean_phi": 0.44975,
+      "phi": 0.7953704081632631
+    },
+    {
+      "alpha": 0.7363836734693896,
+      "beta": 0.42425,
+      "bias": 0.37425,
+      "kappa_alpha": 0.45575,
+      "kappa_phi": 0.45425,
+      "mean_alpha": 0.44425,
+      "mean_phi": 0.44325,
+      "phi": 0.8016530612244904
+    },
+    {
+      "alpha": 0.7340438775510216,
+      "beta": 0.42525,
+      "bias": 0.383,
+      "kappa_alpha": 0.455,
+      "kappa_phi": 0.45625,
+      "mean_alpha": 0.4355,
+      "mean_phi": 0.43975,
+      "phi": 0.7971704081632626
+    },
+    {
+      "alpha": 0.7362520408163279,
+      "beta": 0.4215,
+      "bias": 0.37925,
+      "kappa_alpha": 0.45225,
+      "kappa_phi": 0.44925,
+      "mean_alpha": 0.444,
+      "mean_phi": 0.44975,
+      "phi": 0.8211081632653033
+    }
+  ],
+  "max_alpha_rhat": 1.0226212851090377,
+  "max_phi_rhat": 1.0331510703516864,
+  "model": "forgetting_hierarchical_bayesian",
+  "n_agents": 245,
+  "n_environments": 2,
+  "population_alpha_mean_posterior_mean": 0.03196253546228385,
+  "population_alpha_mean_q05": 0.02456710870019164,
+  "population_alpha_mean_q95": 0.04087164747093257,
+  "population_phi_mean_posterior_mean": 0.05260862901681001,
+  "population_phi_mean_q05": 0.02508477938808245,
+  "population_phi_mean_q95": 0.09467424658043352,
+  "sampler": "numpy_random_walk_metropolis"
+}

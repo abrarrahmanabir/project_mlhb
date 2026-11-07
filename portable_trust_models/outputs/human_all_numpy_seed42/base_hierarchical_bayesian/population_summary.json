@@ -1,0 +1,40 @@
+{
+  "acceptance_rates_by_chain": [
+    {
+      "alpha": 0.7416255102040865,
+      "beta": 0.43025,
+      "bias": 0.382,
+      "kappa_alpha": 0.44925,
+      "mean_alpha": 0.4515
+    },
+    {
+      "alpha": 0.7410459183673507,
+      "beta": 0.4285,
+      "bias": 0.38725,
+      "kappa_alpha": 0.45625,
+      "mean_alpha": 0.4455
+    },
+    {
+      "alpha": 0.7415683673469406,
+      "beta": 0.425,
+      "bias": 0.37925,
+      "kappa_alpha": 0.4565,
+      "mean_alpha": 0.4425
+    },
+    {
+      "alpha": 0.7414693877551058,
+      "beta": 0.43025,
+      "bias": 0.3805,
+      "kappa_alpha": 0.4525,
+      "mean_alpha": 0.44775
+    }
+  ],
+  "max_alpha_rhat": 1.0229428342207687,
+  "model": "base_hierarchical_bayesian",
+  "n_agents": 245,
+  "n_environments": 2,
+  "population_alpha_mean_posterior_mean": 0.03358013583367522,
+  "population_alpha_mean_q05": 0.0259391330078689,
+  "population_alpha_mean_q95": 0.04167473870174025,
+  "sampler": "numpy_random_walk_metropolis"
+}

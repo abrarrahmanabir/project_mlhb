@@ -12,3 +12,14 @@ env/
 *.log
 .DS_Store
 Thumbs.db
+
+# Portable trust-model generated artifacts. Keep only compact report outputs.
+portable_trust_models/outputs/**
+!portable_trust_models/outputs/human_all_numpy_seed42/
+!portable_trust_models/outputs/human_all_numpy_seed42/comparison/
+!portable_trust_models/outputs/human_all_numpy_seed42/comparison/human_trust_model_comparison.png
+!portable_trust_models/outputs/human_all_numpy_seed42/comparison/human_model_parameter_summary.csv
+!portable_trust_models/outputs/human_all_numpy_seed42/base_hierarchical_bayesian/
+!portable_trust_models/outputs/human_all_numpy_seed42/base_hierarchical_bayesian/population_summary.json
+!portable_trust_models/outputs/human_all_numpy_seed42/forgetting_hierarchical_bayesian/
+!portable_trust_models/outputs/human_all_numpy_seed42/forgetting_hierarchical_bayesian/population_summary.json
