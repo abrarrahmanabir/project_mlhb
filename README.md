@@ -92,8 +92,8 @@ The comparison plot overlays different summaries: naïve curves use individual m
 
 ## Repository layout
 
-- `fit_human_alpha_distribution.py`: original independent human model.
-- `fit_hierarchical_human_alpha.py`: original empirical-Bayes human model.
+- `fit_human_alpha_distribution.py`: original independent human model. (old version, not needed)
+- `fit_hierarchical_human_alpha.py`: original empirical-Bayes human model. (old version, not needed)
 - `portable_trust_models/`: current portable human/LLM implementation.
 - `portable_trust_models/fit_base_naive.py`: base independent MLE.
 - `portable_trust_models/fit_base_hierarchical_bayesian.py`: base hierarchical Bayesian model.
@@ -110,6 +110,3 @@ Each run records the resolved configuration, seed, source-column mapping, datase
 
 The repository retains the final comparison figure and compact result summaries. Large posterior arrays, duplicated canonical trial files, caches, and participant-level intermediate outputs are reproducible artifacts and are excluded from Git.
 
-## Data responsibility
-
-The dataset contains participant identifiers and ages. Verify the dataset license and consent terms before making the repository public or redistributing the CSV.
