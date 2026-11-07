@@ -1,0 +1,41 @@
+{
+  "dataset": "C:\\Users\\abrar\\Desktop\\project_mlhb\\westhoff_trust_game_trial_level.csv",
+  "dataset_sha256": "b8bcf90ca4ba6c5b51c63dbd21b99ead5cefa27f4623750ed9cdb53c73ef83d3",
+  "determinism": "Fixed seed, CPU execution, one process/core, deterministic preprocessing; Bayesian sampling is reproducible for the recorded software stack.",
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "42"
+  },
+  "hardware": {
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 124 Stepping 0, AuthenticAMD"
+  },
+  "input_result_sha256": {
+    "outputs\\human_all_numpy_seed42\\base_hierarchical_bayesian\\agent_posteriors.csv": "9b7a6d5ee881266a012737f8045958d4f1536d5c7891468388a23251c562a028",
+    "outputs\\human_all_numpy_seed42\\forgetting_hierarchical_bayesian\\agent_posteriors.csv": "b6f57b9d0da30e116cf42c298fc0fb9b4ddedaf3bcbb2b06003300cb85891ede"
+  },
+  "resolved_configuration": {
+    "data": "..\\westhoff_trust_game_trial_level.csv",
+    "outdir": "outputs\\human_all_numpy_seed42\\relationships",
+    "overwrite": true,
+    "results_root": "outputs\\human_all_numpy_seed42",
+    "seed": 42
+  },
+  "seed": 42,
+  "software_versions": {
+    "matplotlib": "3.10.0",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "scipy": "1.15.3"
+  },
+  "source_columns": {
+    "age": "age_years",
+    "participant_id": "participant_id"
+  },
+  "split_indices": null,
+  "split_overlap_check": "not applicable: no train/validation/test split is used"
+}

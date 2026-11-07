@@ -46,6 +46,12 @@ This command runs all four human models in the required order and then creates t
 $env:PYTHONHASHSEED='42'; $env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'; $env:OPENBLAS_NUM_THREADS='1'; python run_all_human.py --data ..\westhoff_trust_game_trial_level.csv --outdir outputs\human_all_numpy_seed42 --seed 42 --p0 0.5 --alpha-lower 0.0001 --alpha-upper 0.9999 --phi-lower 0.0001 --phi-upper 0.9999 --beta-lower 0.001 --beta-upper 20 --bias-bound 10 --maxiter 1000 --interleaving simulated --interleaving-scope shared --draws 2000 --tune 2000 --chains 4 --target-accept 0.44 --proposal-agent 0.35 --proposal-population-mean 0.15 --proposal-log-concentration 0.15 --proposal-log-beta 0.10 --proposal-bias 0.10 --adapt-interval 50 --prior-alpha-a 2 --prior-alpha-b 2 --prior-phi-a 2 --prior-phi-b 2 --prior-concentration-shape 2 --prior-concentration-rate 0.5 --prior-beta-sigma 5 --prior-bias-sigma 2.5
 ```
 
+After the four fits finish, generate the participant \(\alpha\)–\(\phi\) and age–\(\alpha\) figures without refitting:
+
+```powershell
+$env:PYTHONHASHSEED='42'; $env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'; $env:OPENBLAS_NUM_THREADS='1'; python plot_human_relationships.py --data ..\westhoff_trust_game_trial_level.csv --results-root outputs\human_all_numpy_seed42 --outdir outputs\human_all_numpy_seed42\relationships --seed 42 --overwrite
+```
+
 The dedicated output root is `outputs\human_all_numpy_seed42`. Its layout is:
 
 ```text
@@ -55,12 +61,22 @@ outputs/human_all_numpy_seed42/
 ├── base_hierarchical_bayesian/
 ├── forgetting_naive/
 ├── forgetting_hierarchical_bayesian/
-└── comparison/
+├── comparison/
     ├── human_trust_model_comparison.png
     └── human_model_parameter_summary.csv
+└── relationships/
+    ├── human_alpha_phi_relationship.png
+    ├── human_alpha_age_relationship.png
+    ├── human_relationship_statistics.csv
+    ├── human_relationship_statistics.json
+    └── run_metadata.json
 ```
 
 `human_trust_model_comparison.png` is a 300-DPI, colorblind-friendly two-panel figure. Panel A compares the four human (\alpha) distributions; Panel B compares the two (\phi) distributions. The legend reports model type and mean. Naïve curves use individual maximum-likelihood estimates, while hierarchical curves use individual posterior means. The consolidated CSV reports sample size, mean, median, standard deviation, and quantiles for each displayed distribution.
+
+The relationship figures use participant posterior means. The \(\alpha\)–\(\phi\) figure uses the hierarchical forgetting fit and includes marginal densities plus Pearson and Spearman correlations. The age figure uses \(\alpha\) from the primary base hierarchical model, adds a linear trend with a 95% confidence band, and reports Pearson and Spearman correlations.
+
+For `plot_human_relationships.py`, `--data` supplies participant ages, `--results-root` locates the completed four-model run, `--outdir` selects the derived-output directory, and `--seed 42` records the reproducibility seed. `--overwrite` permits rerendering and replaces only the five files produced by this plotting command; without it, a non-empty output directory is refused. The command reads saved participant posterior summaries and does not refit any model.
 
 The orchestration command requires a new or empty `--outdir`. If any model fails, the partially populated directory is retained for diagnosis and cannot be reused; rerun with a new output directory after correcting the problem.
 

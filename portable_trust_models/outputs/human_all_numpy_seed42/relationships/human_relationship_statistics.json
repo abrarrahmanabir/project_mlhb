@@ -1,0 +1,16 @@
+{
+  "base_hierarchical_age_vs_alpha": {
+    "n_participants": 245,
+    "pearson_p": 6.449835224881518e-05,
+    "pearson_r": 0.25242194528835266,
+    "spearman_p": 0.0003148785380258578,
+    "spearman_rho": 0.22829131681955256
+  },
+  "forgetting_hierarchical_alpha_vs_phi": {
+    "n_participants": 245,
+    "pearson_p": 1.8654696627066387e-34,
+    "pearson_r": -0.6789101891867759,
+    "spearman_p": 1.9910124067875414e-22,
+    "spearman_rho": -0.5690899150543864
+  }
+}

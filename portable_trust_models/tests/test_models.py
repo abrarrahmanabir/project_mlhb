@@ -15,6 +15,7 @@ from trust_models.common import (
 )
 from trust_models.naive import run_naive
 from trust_models.publication import create_human_publication_outputs
+from trust_models.relationships import create_relationship_outputs
 
 
 class PortableTrustModelTests(unittest.TestCase):
@@ -117,6 +118,29 @@ class PortableTrustModelTests(unittest.TestCase):
             self.assertEqual(figure.suffix, ".png")
             self.assertTrue(summary.exists())
             self.assertEqual(len(pd.read_csv(summary)), 6)
+
+    def test_relationship_outputs_use_saved_fits_without_refitting(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            results = root / "results"
+            base = results / "base_hierarchical_bayesian"
+            forgetting = results / "forgetting_hierarchical_bayesian"
+            base.mkdir(parents=True)
+            forgetting.mkdir(parents=True)
+            ids = [str(value) for value in range(100, 120)]
+            ages = np.linspace(9.0, 23.0, len(ids))
+            alpha = np.linspace(0.01, 0.18, len(ids)) + 0.005 * np.sin(ages)
+            phi = 0.09 - 0.35 * alpha + 0.003 * np.cos(ages)
+            pd.DataFrame({"agent_id": ids, "alpha_posterior_mean": alpha}).to_csv(base / "agent_posteriors.csv", index=False)
+            pd.DataFrame({"agent_id": ids, "alpha_posterior_mean": alpha, "phi_posterior_mean": phi}).to_csv(forgetting / "agent_posteriors.csv", index=False)
+            data_path = root / "human.csv"
+            pd.DataFrame({"participant_id": ids, "age_years": ages}).to_csv(data_path, index=False)
+            arguments = Namespace(data=str(data_path), results_root=str(results), outdir=str(root / "relationships"), seed=42, overwrite=False)
+            create_relationship_outputs(arguments)
+            output = root / "relationships"
+            self.assertTrue((output / "human_alpha_phi_relationship.png").exists())
+            self.assertTrue((output / "human_alpha_age_relationship.png").exists())
+            self.assertEqual(len(pd.read_csv(output / "human_relationship_statistics.csv")), 2)
 
 
 if __name__ == "__main__":

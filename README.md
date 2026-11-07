@@ -10,6 +10,12 @@ $env:PYTHONHASHSEED='42'; $env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'; $e
 
 The output directory must be new or empty. The command uses seed 42, CPU execution, one numerical thread, four Bayesian chains, 2,000 tuning iterations, and 2,000 retained draws per chain.
 
+Generate the participant-level \(\alpha\)–\(\phi\) and age–\(\alpha\) figures from the saved fits without refitting:
+
+```powershell
+$env:PYTHONHASHSEED='42'; $env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'; $env:OPENBLAS_NUM_THREADS='1'; python plot_human_relationships.py --data ..\westhoff_trust_game_trial_level.csv --results-root outputs\human_all_numpy_seed42 --outdir outputs\human_all_numpy_seed42\relationships --seed 42 --overwrite
+```
+
 ## Research question
 
 The project asks whether humans and LLM agents update trust similarly when they observe the same sequences of cooperative and uncooperative social feedback. The primary parameter is the learning rate \(\alpha\), interpreted as the strength of belief updating after new evidence.
@@ -90,6 +96,16 @@ Consequently, the forgetting population estimate is provisional. A positive \(\p
 
 The comparison plot overlays different summaries: naïve curves use individual maximum-likelihood estimates, whereas hierarchical curves use individual posterior means. Their means should not be interpreted as interchangeable estimators.
 
+## Exploratory participant relationships
+
+Within the hierarchical forgetting fit, participant posterior mean \(\alpha\) and \(\phi\) are strongly negatively associated: Pearson \(r=-0.679\), \(p=1.87\times10^{-34}\); Spearman \(\rho=-0.569\), \(p=1.99\times10^{-22}\). Participants assigned higher learning rates tend to be assigned lower forgetting rates. This association is exploratory and may partly reflect model trade-off between \(\alpha\) and \(\phi\); it should not be interpreted causally, especially while the population forgetting parameters remain insufficiently converged.
+
+![Participant alpha–phi relationship](portable_trust_models/outputs/human_all_numpy_seed42/relationships/human_alpha_phi_relationship.png)
+
+Base-hierarchical participant posterior mean \(\alpha\) has a small positive association with age: Pearson \(r=0.252\), \(p=6.45\times10^{-5}\); Spearman \(\rho=0.228\), \(p=3.15\times10^{-4}\). Older participants therefore tend to have slightly higher fitted learning rates, but this is a cross-sectional exploratory analysis of posterior means rather than a hierarchical age-effect model.
+
+![Learning rate across age](portable_trust_models/outputs/human_all_numpy_seed42/relationships/human_alpha_age_relationship.png)
+
 ## Repository layout
 
 - `fit_human_alpha_distribution.py`: original independent human model. (old version, not needed)
@@ -100,6 +116,7 @@ The comparison plot overlays different summaries: naïve curves use individual m
 - `portable_trust_models/fit_forgetting_naive.py`: forgetting independent MLE.
 - `portable_trust_models/fit_forgetting_hierarchical_bayesian.py`: forgetting hierarchical Bayesian model.
 - `portable_trust_models/run_all_human.py`: reproducible four-model human workflow and final comparison plot.
+- `portable_trust_models/plot_human_relationships.py`: participant \(\alpha\)–\(\phi\) and age–\(\alpha\) figures from saved fits.
 - `portable_trust_models/tests/`: preprocessing, likelihood, interleaving, output, and plotting tests.
 
 The portable loader supports both the current human schema and future LLM trial files. For LLM experiments, each fresh model run is treated analogously to one human participant, and the recorded `global_trial` order is used directly in forgetting models.
