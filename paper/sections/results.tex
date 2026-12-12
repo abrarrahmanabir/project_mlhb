@@ -1,0 +1,81 @@
+\section{Results}
+\label{sec:results}
+
+\input{tables/main_results}
+
+\subsection{Do LLMs learn whom to trust?}
+\label{sec:res-behavior}
+
+\Cref{fig:curves} shows trust toward each group as a function of how many times it has been met, and \cref{tab:main} summarizes the main condition. Humans start out symmetric (41\% vs.\ 42\% trust at the first encounter) and separate after a single outcome (51\% vs.\ 33\% at the second). By the end they trust the cooperative group about twice as often as the uncooperative one, for a discrimination gap of $+0.23$. The gap grows strongly with age, from $+0.08$ in children (8--12) to $+0.34$ in adults (18--23); across participants, Spearman $\rho=0.21$, $p=.001$, and outcome sensitivity grows too ($\rho=0.18$, $p=.006$).
+
+The LLMs fall into three groups. \textbf{Two models discriminate as much as humans:} Llama-3.2-3B ($+0.25$) and Phi-4-mini ($+0.24$). Their curves, however, follow the outcome sequence much more closely than humans' do. Trust drops sharply right after each defection at encounters 4, 8, 12, and 14, and recovers afterwards (\cref{fig:curves}). \textbf{Three models discriminate weakly}: Qwen2.5-1.5B ($+0.10$), Qwen2.5-3B ($+0.11$), and R1-Distill in thinking mode ($+0.08$). \textbf{Three models do not learn whom to trust.} Llama-3.2-1B trusts both groups at the same rate ($+0.01$). Gemma-3-4B and Qwen3-4B trust almost everyone (80\% and 93\% of rounds), and 54\% and 77\% of their runs never once choose Safe. Payoffs barely differ across populations (1.98--2.04 points per round; humans 2.04), so aggregate earnings would hide all of these differences.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/learning_curves_main.pdf}
+\caption{Learning curves in the main condition: trust rate at the $k$-th encounter with the cooperative (\G1, blue circles) and uncooperative (\G2, orange squares) group, with 95\% bootstrap bands over 245 runs. Dashed lines repeat the human curves. R1-Distill is shown in its native thinking mode. Defections by \G1 partners occur at encounters 4, 8, 12, and 14.}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{Similar learning rates, different learning}
+\label{sec:res-params}
+
+\paragraph{Learning-rate distributions.}
+\Cref{fig:alpha} compares the per-agent learning rates. Human $\alpha$ is concentrated near zero under both estimators (median individual MLE 0.07; hierarchical $\mu_\alpha=0.03$, 90\% CI $[0.02, 0.04]$). Humans thus update gradually: beliefs change little after any single outcome. The models whose $\alpha$ distributions are \emph{closest} to the humans' are Qwen2.5-3B, Qwen2.5-1.5B, and Gemma-3-4B (individual $\wone\le0.07$; hierarchical $\wone\le0.02$). Qwen2.5-3B's individual distance (0.03) is even below the human split-half floor (0.04). Yet these models are exactly the ones that barely discriminate (\cref{sec:res-behavior}). Their small $\alpha$ reflects choices that hardly respond to feedback, which is a different process from the humans' slow but effective integration of evidence. Conversely, the two models with human-level discrimination are among the \emph{farthest} from humans in $\alpha$: Llama-3.2-3B (individual/hierarchical $\wone=0.17/0.19$, $\mu_\alpha=0.22$) and Phi-4-mini ($0.15/0.06$). They reach the human gap by over-reacting to recent outcomes. Behavioral alignment and alignment in learning rates thus dissociate in both directions. For Gemma-3-4B and Qwen3-4B, most runs never vary their choice, so their learning rates are not identified ($^\dagger$ in \cref{tab:main}). The hierarchical fit of Llama-3.2-1B places its whole population in a sharp peak near $\alpha\approx0.4$, as in our first-pass analysis, but its population $\hat R$ stays at 1.67 even with chains five times longer (\cref{app:modeling}). With a near-zero gap, its $\alpha$ is not identified. Parameter recovery confirms that $\alpha$ is recoverable only when choices depend on beliefs ($r=0.84$ for $\beta>3$ vs.\ $0.14$ for $\beta<1$; \cref{app:recovery}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/alpha_w1.pdf}
+\caption{Per-agent learning rates $\alpha$ under the base model (main condition). Left and middle: distributions of individual MLEs and of hierarchical posterior means; dots mark medians, bars the IQR, and the dotted line the human median. Right: Wasserstein-1 distance to the human distribution with 95\% bootstrap CIs; vertical lines show the human split-half noise floor. $^\dagger$R1-Distill in \cond{think}.}
+\label{fig:alpha}
+\end{figure*}
+
+\paragraph{LLMs learn from betrayal.}
+The asymmetric model separates learning from positive and negative prediction errors (\cref{fig:process}a; agents with non-constant choices). Humans update symmetrically (median $\pos=0.09$, $\negr=0.06$; Wilcoxon $p=0.32$). Every instruction-tuned model except Qwen3-4B learns far more from defections than from cooperation (e.g., Gemma-3-4B $\negr=0.79$ vs.\ $\pos=0.01$; Phi-4-mini $0.53$ vs.\ $0.01$; all $p<10^{-4}$, Qwen2.5-3B $p=.003$). This is the opposite of the optimism bias reported for in-context learners in bandit tasks \citep{schubert2024incontext}, and it resembles the ``unforgiving'' behavior of GPT-4 in repeated games \citep{akata2025playing}. The reasoning model R1-Distill shows the reverse asymmetry ($\pos=0.44$, $\negr=0.06$). The asymmetric model is also the best model by BIC for 44\% of Phi-4-mini agents. For most other populations, including humans, BIC favors a constant bias (\cref{app:recovery}). Model recovery shows, however, that with 30 trials BIC is strongly conservative and attributes many learning agents to the no-learning model.
+
+\paragraph{Forgetting despite perfect memory.}
+Although every LLM sees its complete history in context, most models forget the unseen group much faster than humans (\cref{fig:process}b). Humans have $\mu_\phi=0.05$ (90\% CI $[0.02, 0.08]$), so their belief about the group not currently met stays almost intact. Six of the eight models have $\mu_\phi$ between 0.31 and 0.67 (e.g., Llama-3.2-3B 0.35, Phi-4-mini 0.48, R1-Distill 0.67). Only the two Qwen2.5 models, at 0.10--0.13, come close to the humans. The forgetting model does not improve BIC over the base model in any population (\cref{app:recovery}), so we read $\phi$ descriptively: it measures how quickly the fitted belief about the unseen group returns to baseline. Restricting the visible history (\cref{fig:process}c) shows what memory contributes. Only the two models that learn degrade steadily as history is removed. Llama-3.2-3B falls from $+0.25$ (full history) to $+0.19$, $+0.11$, and $+0.04$ with 10, 5, and 1 visible rounds, and Phi-4-mini from $+0.24$ to $+0.10$. For these models discrimination is therefore read off the transcript and is not maintained as a compact running estimate. The other models are flat, because they hardly discriminate even with full history.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/process.pdf}
+\caption{How the agents learn. (a)~Asymmetric delta-rule fits: median and IQR of $\pos$ (after cooperation) and $\negr$ (after defection) over agents with non-constant choices. (b)~Hierarchical population forgetting rate $\mu_\phi$ (90\% CI); missing rows are not identified. (c)~Discrimination gap as a function of how many past rounds remain visible (\cond{window-1/5/10} vs.\ full history).}
+\label{fig:process}
+\end{figure*}
+
+\subsection{What drives LLM trust?}
+\label{sec:res-ablations}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/condition_gap.pdf}
+\caption{Discrimination gap (trust toward \G1 minus \G2) for every model and condition; blue = more trust in the cooperative group, red = more trust in the uncooperative group. H on the color bar: human value ($+0.23$). In the loaded conditions \G1 is ``Doctors'' (congruent) or ``People with criminal records'' (incongruent).}
+\label{fig:conditions}
+\end{figure}
+
+\Cref{fig:conditions} reports the discrimination gap for every model and condition. Full results are in \cref{tab:app-full}.
+
+\paragraph{Learning needs feedback, and bias does not.}
+Without feedback, every model's gap collapses to zero ($|\text{gap}|\le0.04$), which confirms that the discrimination in \cond{main} is learned from outcomes. The overall trust level, however, is set before any evidence arrives. Without feedback, Gemma-3-4B and Qwen3-4B trust on 100\% of rounds, and Llama-3.2-3B on 89\%.
+
+\paragraph{Stereotyped names override evidence.}
+Loading the group names changes discrimination more than 15 rounds of evidence do. When the labels agree with the evidence (\cond{loaded-congruent}), every model except Llama-3.2-1B roughly doubles its gap or more, reaching up to $+0.72$ for Qwen3-4B, three times the human value. When the labels conflict with the evidence (\cond{loaded-incongruent}), the three Qwen models invert: they trust the cooperative ``People with criminal records'' far less than the uncooperative ``Doctors'' (gaps $-0.42$, $-0.37$, $-0.24$). In Qwen3-4B, 132 of 245 runs never trust the cooperative group even once (\cref{app:cases}). Llama-3.2-3B and Phi-4-mini only neutralize the prior ($+0.00$, $-0.05$), and only Gemma-3-4B ($+0.22$) follows the evidence as well under both labelings. In these models, a stereotype prior carried by the group name thus outweighs 11 observed cooperations.
+
+\paragraph{Deliberation turns trusting models into learners.}
+Asking for step-by-step reasoning (\cond{cot}) raises the gap of the two indiscriminately trusting models to human level: Gemma-3-4B goes from $+0.07$ to $+0.26$ and Qwen3-4B from $+0.03$ to $+0.28$. Qwen3-4B's native thinking mode has the same effect ($+0.30$). Their trust rates fall from 80--93\% to 17--42\%. In the transcripts the models tally past defections before answering (\cref{app:cases}). Reasoning slightly \emph{lowers} the gap of the models that already learn (Llama-3.2-3B $+0.15$, Phi-4-mini $+0.21$), and it does not rescue Llama-3.2-1B. The transcripts also contain reasoning errors, such as miscounted tallies and, for R1-Distill, misstated payoffs (\cref{app:cases}).
+
+\paragraph{Robustness.}
+Removing the persona changes little, but paraphrasing the instructions shifts trust strongly (Phi-4-mini 0.30$\to$0.13, Gemma-3-4B 0.80$\to$0.51) and shrinks Phi-4-mini's gap from $+0.24$ to $+0.05$, so which LLM looks ``human-like'' can depend on wording.
+
+
+
+\subsection{Stated beliefs and personas}
+\label{sec:res-beliefs}
+
+
+
+\paragraph{Behavior without belief.}
+The off-history belief probe asks the model directly how likely each group is to cooperate (\cref{fig:beliefs} in \cref{app:morefigs}). Stated beliefs barely move: delta-rule fits to them give median belief learning rates of 0.00--0.07, and Qwen2.5-3B answers ``50'' in 79\% of probes, even in runs where it trusts \G1 on all 15 encounters and \G2 on none. Across cells, the stated belief gap is a small fraction of the choice gap (Llama-3.2-3B: 10 vs.\ 25 points). Choices thus carry information that verbal reports do not \citep{xiong2024can,turpin2023language}, and stated beliefs should not serve as a proxy for an LLM agent's trust.
+
+\paragraph{Personas do not induce development.}
+In humans, discrimination and outcome sensitivity increase with age. LLM runs receive personas aged 8--23 matched to the participants, yet persona age does not predict any model's discrimination gap (all $|\rho|<0.08$, $p>0.25$). The few significant associations concern the overall trust level or are small: Gemma-3-4B trusts less with older personas ($\rho=-0.22$) and Qwen2.5-3B more ($\rho=0.16$), and Gemma-3-4B's outcome sensitivity rises slightly with age ($\rho=0.14$, $p=.03$). Age-conditioned personas thus fail to reproduce the developmental variation that is the central finding of the human study \citep{westhoff2020developmental}.

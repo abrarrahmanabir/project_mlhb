@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" width="1600" height="560" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#222222">
+<title>Method overview: human trust game, yoked LLM replay, cognitive model, estimation</title>
+<defs>
+  <marker id="ah-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#666666"/></marker>
+  <marker id="ah-grey-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#666666"/></marker>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#222222"/></marker>
+  <marker id="ah-ink-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#222222"/></marker>
+</defs>
+<rect id="background" width="1600" height="560" fill="white"/>
+<g id="panel-a">
+  <rect x="6" y="6" width="340" height="548" rx="14" fill="#EEF2F6" stroke="#AFC0D0" stroke-width="1.4"/>
+  <text x="24" y="42" font-size="23" font-weight="bold"><tspan fill="#3E5C76">(a)</tspan> Human trust game</text>
+  <text x="24" y="67" fill="#666666">data: Westhoff et al.</text>
+  <g id="a-participants">
+    <g fill="#7D93A8" transform="translate(36,108) scale(1.15)"><circle cx="0" cy="-6" r="5.2"/><path d="M-9,11 C-9,2 -5,-0.5 0,-0.5 C5,-0.5 9,2 9,11 Z"/></g>
+    <g fill="#3E5C76" transform="translate(51,108) scale(1.15)"><circle cx="0" cy="-6" r="5.2"/><path d="M-9,11 C-9,2 -5,-0.5 0,-0.5 C5,-0.5 9,2 9,11 Z"/></g>
+    <g fill="#7D93A8" transform="translate(66,108) scale(1.15)"><circle cx="0" cy="-6" r="5.2"/><path d="M-9,11 C-9,2 -5,-0.5 0,-0.5 C5,-0.5 9,2 9,11 Z"/></g>
+    <text x="88" y="101" font-size="20" font-weight="bold">245 participants</text>
+    <text x="88" y="124" fill="#666666">age 8.6–23.4 years</text>
+  </g>
+  <g id="a-payoff">
+    <text x="24" y="162" fill="#666666">payoff (points)</text>
+    <rect x="24" y="172" width="304" height="102" rx="7" fill="white" stroke="#BBBBBB" stroke-width="1.2"/>
+    <path d="M24,202 H328 M24,238 H328 M116,172 V274 M222,172 V274" stroke="#BBBBBB" stroke-width="1" fill="none"/>
+    <text x="169" y="193" text-anchor="middle" fill="#666666">cooperates</text>
+    <text x="275" y="193" text-anchor="middle" fill="#666666">defects</text>
+    <text x="36" y="227" font-size="20" font-weight="bold">Trust</text>
+    <text x="36" y="263" font-size="20" font-weight="bold">Safe</text>
+    <text x="169" y="228" text-anchor="middle" font-size="22" font-weight="bold">3</text>
+    <text x="275" y="228" text-anchor="middle" font-size="22" font-weight="bold">1</text>
+    <text x="169" y="264" text-anchor="middle" font-size="22" font-weight="bold">2</text>
+    <text x="275" y="264" text-anchor="middle" font-size="22" font-weight="bold">2</text>
+  </g>
+  <g id="a-groups">
+    <text x="24" y="308" fill="#666666">15 rounds per group, interleaved</text>
+    <g><rect x="24" y="330" width="56" height="28" rx="14" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1"/><circle cx="37" cy="344" r="5" fill="white"/><text x="48" y="351" font-weight="bold" fill="white">G1</text></g>
+    <text x="90" y="351">cooperates 11/15 (73%)</text>
+    <circle cx="33.0" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="53.4" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="73.9" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="94.3" cy="384" r="7" fill="white" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="114.7" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="135.1" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="155.6" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="176.0" cy="384" r="7" fill="white" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="196.4" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="216.9" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="237.3" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="257.7" cy="384" r="7" fill="white" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="278.1" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="298.6" cy="384" r="7" fill="white" stroke="#2D6DB5" stroke-width="1.6"/>
+    <circle cx="319.0" cy="384" r="7" fill="#2D6DB5" stroke="#2D6DB5" stroke-width="1.6"/>
+    <g><rect x="24" y="422" width="56" height="28" rx="14" fill="#C2403A" stroke="#C2403A" stroke-width="1"/><rect x="32.5" y="431.5" width="9" height="9" rx="1" fill="white"/><text x="48" y="443" font-weight="bold" fill="white">G2</text></g>
+    <text x="90" y="443">cooperates 4/15 (27%)</text>
+    <rect x="26.5" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="46.9" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="67.4" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="87.8" y="469.5" width="13" height="13" rx="1.5" fill="#C2403A" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="108.2" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="128.6" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="149.1" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="169.5" y="469.5" width="13" height="13" rx="1.5" fill="#C2403A" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="189.9" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="210.4" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="230.8" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="251.2" y="469.5" width="13" height="13" rx="1.5" fill="#C2403A" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="271.6" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="292.1" y="469.5" width="13" height="13" rx="1.5" fill="#C2403A" stroke="#C2403A" stroke-width="1.6"/>
+    <rect x="312.5" y="469.5" width="13" height="13" rx="1.5" fill="white" stroke="#C2403A" stroke-width="1.6"/>
+    <circle cx="31" cy="518" r="6.5" fill="#666666" stroke="#666666" stroke-width="1.4"/>
+    <text x="43" y="524" fill="#666666">cooperate</text>
+    <circle cx="146" cy="518" r="6.5" fill="white" stroke="#666666" stroke-width="1.4"/>
+    <text x="158" y="524" fill="#666666">defect</text>
+    <text x="328" y="524" text-anchor="end" fill="#666666">round →</text>
+  </g>
+</g>
+<g id="panel-b">
+  <rect x="379" y="6" width="458" height="548" rx="14" fill="#FDF5EC" stroke="#EDC596" stroke-width="1.4"/>
+  <text x="397" y="42" font-size="23" font-weight="bold"><tspan fill="#A85E12">(b)</tspan> Yoked LLM replay</text>
+  <text x="397" y="67" fill="#666666">same age persona &amp; G1/G2 schedule</text>
+  <g id="b-yoke">
+    <g fill="#3E5C76" transform="translate(409,104) scale(1.15)"><circle cx="0" cy="-6" r="5.2"/><path d="M-9,11 C-9,2 -5,-0.5 0,-0.5 C5,-0.5 9,2 9,11 Z"/></g>
+    <text x="427" y="111" font-size="20" font-weight="bold">participant <tspan font-style="italic">i</tspan></text>
+    <path d="M553,104 H679" stroke="#666666" stroke-width="1.6" fill="none" marker-start="url(#ah-grey-s)" marker-end="url(#ah-grey)"/>
+    <text x="615.8" y="96" text-anchor="middle" fill="#666666">yoked</text>
+    <g transform="translate(701,104) scale(1)" stroke="#E08A2E" stroke-width="1.8" stroke-linecap="round" fill="none"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#FBE3C6"/><rect x="-4" y="-4" width="8" height="8" rx="1.2" fill="#E08A2E" stroke="none"/><line x1="-4.5" y1="-13" x2="-4.5" y2="-9"/><line x1="-4.5" y1="9" x2="-4.5" y2="13"/><line x1="-13" y1="-4.5" x2="-9" y2="-4.5"/><line x1="9" y1="-4.5" x2="13" y2="-4.5"/><line x1="0" y1="-13" x2="0" y2="-9"/><line x1="0" y1="9" x2="0" y2="13"/><line x1="-13" y1="0" x2="-9" y2="0"/><line x1="9" y1="0" x2="13" y2="0"/><line x1="4.5" y1="-13" x2="4.5" y2="-9"/><line x1="4.5" y1="9" x2="4.5" y2="13"/><line x1="-13" y1="4.5" x2="-9" y2="4.5"/><line x1="9" y1="4.5" x2="13" y2="4.5"/></g>
+    <text x="719" y="111" font-size="20" font-weight="bold">LLM run <tspan font-style="italic">i</tspan></text>
+  </g>
+  <g id="b-chat">
+    <rect x="397" y="134" width="262" height="33" rx="9" fill="#F4F4F4" stroke="#B5B5B5" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="407" y="157" fill="#444">system: persona + rules</text>
+    <rect x="397" y="174" width="262" height="55" rx="9" fill="white" stroke="#9AAABB" stroke-width="1.3"/>
+    <text x="407" y="197">Round 7. Partner from Blue.</text>
+    <text x="407" y="219">Trust or Safe?</text>
+    <rect x="585" y="236" width="74" height="33" rx="9" fill="#FBE3C6" stroke="#E08A2E" stroke-width="1.3"/>
+    <text x="595" y="259" font-weight="bold" fill="#A85E12">Trust</text>
+    <g transform="translate(561,252.5) scale(0.85)" stroke="#E08A2E" stroke-width="1.8" stroke-linecap="round" fill="none"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#FBE3C6"/><rect x="-4" y="-4" width="8" height="8" rx="1.2" fill="#E08A2E" stroke="none"/><line x1="-4.5" y1="-13" x2="-4.5" y2="-9"/><line x1="-4.5" y1="9" x2="-4.5" y2="13"/><line x1="-13" y1="-4.5" x2="-9" y2="-4.5"/><line x1="9" y1="-4.5" x2="13" y2="-4.5"/><line x1="0" y1="-13" x2="0" y2="-9"/><line x1="0" y1="9" x2="0" y2="13"/><line x1="-13" y1="0" x2="-9" y2="0"/><line x1="9" y1="0" x2="13" y2="0"/><line x1="4.5" y1="-13" x2="4.5" y2="-9"/><line x1="4.5" y1="9" x2="4.5" y2="13"/><line x1="-13" y1="4.5" x2="-9" y2="4.5"/><line x1="9" y1="4.5" x2="13" y2="4.5"/></g>
+    <rect x="397" y="276" width="262" height="55" rx="9" fill="white" stroke="#9AAABB" stroke-width="1.3"/>
+    <text x="407" y="299">Partner cooperated.</text>
+    <text x="407" y="321">You earned 3 points.</text>
+    <text x="819" y="323" text-anchor="end" fill="#666666">⋯ 30 rounds</text>
+  </g>
+  <g id="b-probes">
+    <rect x="671" y="140.5" width="148" height="78" rx="8" fill="white" stroke="#E08A2E" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="680" y="163.5" fill="#A85E12">side probe:</text>
+    <text x="680" y="185.5" fill="#A85E12">P(coop) 0–100</text>
+    <text x="680" y="207.5" fill="#666666">(off-history)</text>
+    <path d="M659,201.5 H671" stroke="#E08A2E" stroke-width="1.3" stroke-dasharray="3 3"/>
+    <rect x="671" y="242.5" width="148" height="56" rx="8" fill="white" stroke="#E08A2E" stroke-width="1.3"/>
+    <text x="680" y="265.5" fill="#A85E12">first-token</text>
+    <text x="680" y="287.5" fill="#A85E12">P(Trust)</text>
+    <path d="M659,252.5 H671" stroke="#E08A2E" stroke-width="1.3" stroke-dasharray="3 3"/>
+  </g>
+  <g id="b-conditions">
+    <text x="397" y="367" font-weight="bold" fill="#444">11 conditions</text>
+    <rect x="397" y="377" width="57.23" height="28" rx="14" fill="white" stroke="#EDC596" stroke-width="1.2"/>
+    <text x="425.615" y="397" text-anchor="middle" fill="#444">main</text>
+    <rect x="460.23" y="377" width="121.07" height="28" rx="14" fill="white" stroke="#EDC596" stroke-width="1.2"/>
+    <text x="520.765" y="397" text-anchor="middle" fill="#444">no-feedback</text>
+    <rect x="587.3" y="377" width="144.232" height="28" rx="14" fill="white" stroke="#EDC596" stroke-width="1.2"/>
+    <text x="659.416" y="397" text-anchor="middle" fill="#444">loaded (congr.)</text>
+    <rect x="397" y="413" width="159.052" height="28" rx="14" fill="white" stroke="#EDC596" stroke-width="1.2"/>
+    <text x="476.526" y="433" text-anchor="middle" fill="#444">loaded (incongr.)</text>
+    <rect x="562.052" y="413" width="137.98" height="28" rx="14" fill="white" stroke="#EDC596" stroke-width="1.2"/>
+    <text x="631.042" y="433" text-anchor="middle" fill="#444">window 1/5/10</text>
+    <rect x="706.032" y="413" width="112.52" height="28" rx="14" fill="white" stroke="#EDC596" stroke-width="1.2"/>
+    <text x="762.292" y="433" text-anchor="middle" fill="#444">no-persona</text>
+    <rect x="397" y="449" width="112.52" height="28" rx="14" fill="white" stroke="#EDC596" stroke-width="1.2"/>
+    <text x="453.26" y="469" text-anchor="middle" fill="#444">paraphrase</text>
+    <rect x="515.52" y="449" width="51.91" height="28" rx="14" fill="white" stroke="#EDC596" stroke-width="1.2"/>
+    <text x="541.475" y="469" text-anchor="middle" fill="#444">CoT</text>
+    <rect x="573.43" y="449" width="56.28" height="28" rx="14" fill="white" stroke="#EDC596" stroke-width="1.2"/>
+    <text x="601.57" y="469" text-anchor="middle" fill="#444">think</text>
+  </g>
+  <g id="b-footer">
+    <rect x="397" y="504" width="422" height="34" rx="8" fill="#FBE3C6" stroke="#E08A2E" stroke-width="1.2"/>
+    <text x="608" y="527" text-anchor="middle" font-weight="bold" fill="#A85E12">8 open LLMs (1.2–4.3B) × 11 cond. × 245 runs</text>
+  </g>
+</g>
+<g id="panel-c">
+  <rect x="870" y="6" width="332" height="548" rx="14" fill="#EAF5F3" stroke="#A2D2CB" stroke-width="1.4"/>
+  <text x="888" y="42" font-size="23" font-weight="bold"><tspan fill="#23877D">(c)</tspan> Cognitive model</text>
+  <text x="888" y="67" fill="#666666">fit to human &amp; LLM choices</text>
+  <g id="c-equations">
+    <rect x="888" y="84" width="296" height="66" rx="8" fill="white" stroke="#A2D2CB" stroke-width="1.2"/>
+    <text x="900" y="107" fill="#23877D">update encountered group <tspan font-style="italic">g</tspan></text>
+    <text x="900" y="136" font-size="22" xml:space="preserve"><tspan font-style="italic">p</tspan><tspan dy="5" font-size="17" font-style="italic">g</tspan><tspan dy="-5"> ← </tspan><tspan font-style="italic">p</tspan><tspan dy="5" font-size="17" font-style="italic">g</tspan><tspan dy="-5"> + </tspan><tspan font-style="italic">α</tspan><tspan dx="2">(</tspan><tspan font-style="italic">y</tspan><tspan> − </tspan><tspan font-style="italic">p</tspan><tspan dy="5" font-size="17" font-style="italic">g</tspan><tspan dy="-5" dx="2">)</tspan></text>
+    <rect x="888" y="158" width="296" height="66" rx="8" fill="white" stroke="#A2D2CB" stroke-width="1.2"/>
+    <text x="900" y="181" fill="#23877D">forget other group <tspan font-style="italic">g</tspan>′</text>
+    <text x="900" y="210" font-size="22" xml:space="preserve"><tspan font-style="italic">p</tspan><tspan dy="5" font-size="17" font-style="italic">g′</tspan><tspan dy="-5"> ← </tspan><tspan font-style="italic">p</tspan><tspan dy="5" font-size="17" font-style="italic">g′</tspan><tspan dy="-5"> + </tspan><tspan font-style="italic">φ</tspan><tspan dx="2">(</tspan><tspan font-style="italic">p</tspan><tspan dy="5" font-size="17">0</tspan><tspan dy="-5"> − </tspan><tspan font-style="italic">p</tspan><tspan dy="5" font-size="17" font-style="italic">g′</tspan><tspan dy="-5" dx="2">)</tspan></text>
+    <rect x="888" y="232" width="296" height="66" rx="8" fill="white" stroke="#A2D2CB" stroke-width="1.2"/>
+    <text x="900" y="255" fill="#23877D">choice</text>
+    <text x="900" y="284" font-size="22" xml:space="preserve"><tspan>P(Trust) = </tspan><tspan font-style="italic">σ</tspan><tspan dx="2">(</tspan><tspan font-style="italic">β</tspan><tspan dx="2">(2</tspan><tspan font-style="italic">p</tspan><tspan dy="5" font-size="17" font-style="italic">g</tspan><tspan dy="-5"> − 1) + </tspan><tspan font-style="italic">b</tspan><tspan dx="2">)</tspan></text>
+  </g>
+  <g id="c-belief-plot">
+    <path d="M932,330 V504 H1154" stroke="#555" stroke-width="1.3" fill="none"/>
+    <line x1="928" y1="504.0" x2="932" y2="504.0" stroke="#555" stroke-width="1.2"/>
+    <text x="924" y="510" text-anchor="end" fill="#666666">0</text>
+    <line x1="928" y1="420.0" x2="932" y2="420.0" stroke="#555" stroke-width="1.2"/>
+    <text x="924" y="426" text-anchor="end" fill="#666666">.5</text>
+    <line x1="928" y1="336.0" x2="932" y2="336.0" stroke="#555" stroke-width="1.2"/>
+    <text x="924" y="342" text-anchor="end" fill="#666666">1</text>
+    <line x1="932" y1="420.0" x2="1148" y2="420.0" stroke="#AAAAAA" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="886" y="420" font-size="19" fill="#666666" text-anchor="middle" transform="rotate(-90 886 420)" dy="6">belief <tspan font-style="italic">p</tspan><tspan dy="4" font-size="17" font-style="italic">g</tspan></text>
+    <text x="1040" y="530" text-anchor="middle" fill="#666666">round</text>
+    <polyline points="932.0,420.0 939.2,401.5 946.4,402.1 953.6,387.5 960.8,388.5 968.0,377.0 975.2,378.3 982.4,405.9 989.6,406.3 996.8,390.9 1004.0,391.7 1011.2,379.5 1018.4,380.7 1025.6,370.9 1032.8,372.3 1040.0,401.3 1047.2,401.9 1054.4,387.4 1061.6,388.4 1068.8,376.8 1076.0,378.1 1083.2,368.9 1090.4,370.4 1097.6,399.8 1104.8,400.4 1112.0,386.2 1119.2,387.2 1126.4,412.9 1133.6,413.1 1140.8,396.2 1148.0,396.9" fill="none" stroke="#2D6DB5" stroke-width="2.2" stroke-linejoin="round"/>
+    <polyline points="932.0,420.0 939.2,420.0 946.4,438.5 953.6,437.9 960.8,452.5 968.0,451.5 975.2,463.0 982.4,461.7 989.6,434.1 996.8,433.7 1004.0,449.1 1011.2,448.3 1018.4,460.5 1025.6,459.3 1032.8,469.1 1040.0,467.7 1047.2,438.7 1054.4,438.1 1061.6,452.6 1068.8,451.6 1076.0,463.2 1083.2,461.9 1090.4,471.1 1097.6,469.6 1104.8,440.2 1112.0,439.6 1119.2,453.8 1126.4,452.8 1133.6,427.1 1140.8,426.9 1148.0,443.8" fill="none" stroke="#C2403A" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+    <circle cx="1148.0" cy="396.9" r="5" fill="#2D6DB5"/>
+    <text x="1157" y="403.884" font-weight="bold" fill="#2D6DB5">G1</text>
+    <rect x="1143.5" y="439.3" width="9" height="9" fill="#C2403A"/>
+    <text x="1157" y="450.831" font-weight="bold" fill="#C2403A">G2</text>
+  </g>
+</g>
+<g id="panel-d">
+  <rect x="1235" y="6" width="359" height="548" rx="14" fill="#F3F0F8" stroke="#C5BADF" stroke-width="1.4"/>
+  <text x="1253" y="42" font-size="23" font-weight="bold"><tspan fill="#6B55A3">(d)</tspan> Estimation &amp; comparison</text>
+  <text x="1253" y="67" fill="#666666">same model, two estimators</text>
+  <g id="d-estimators">
+    <rect x="1253" y="84" width="323" height="66" rx="8" fill="white" stroke="#C5BADF" stroke-width="1.2"/>
+    <text x="1265" y="107" fill="#6B55A3">individual MLE</text>
+    <text x="1265" y="136" font-size="22" xml:space="preserve"><tspan font-style="italic">θ</tspan><tspan dy="5" font-size="17" font-style="italic">i</tspan><tspan dy="-5"> = arg max log </tspan><tspan font-style="italic">L</tspan><tspan dy="5" font-size="17" font-style="italic">i</tspan><tspan dy="-5" dx="2">(</tspan><tspan font-style="italic">θ</tspan><tspan dx="2">)</tspan></text>
+    <path d="M1269,120.5 L1273.5,116.5 L1278,120.5" fill="none" stroke="#222222" stroke-width="1.4" stroke-linejoin="round"/>
+    <rect x="1253" y="158" width="323" height="66" rx="8" fill="white" stroke="#C5BADF" stroke-width="1.2"/>
+    <text x="1265" y="181" fill="#6B55A3">hierarchical Bayes</text>
+    <text x="1265" y="210" font-size="22" xml:space="preserve"><tspan font-style="italic">α</tspan><tspan dy="5" font-size="17" font-style="italic">i</tspan><tspan dy="-5"> ~ Beta(</tspan><tspan font-style="italic">μκ</tspan><tspan>, (1 − </tspan><tspan font-style="italic">μ</tspan><tspan dx="2">)</tspan><tspan font-style="italic">κ</tspan><tspan dx="2">)</tspan></text>
+  </g>
+  <g id="d-density">
+    <path d="M1261,424 L1262.5,423.8 L1264.1,423.1 L1265.6,422.1 L1267.1,420.8 L1268.7,419.1 L1270.2,417.1 L1271.7,414.8 L1273.3,412.3 L1274.8,409.6 L1276.3,406.7 L1277.9,403.6 L1279.4,400.3 L1281.0,397.0 L1282.5,393.5 L1284.0,389.9 L1285.6,386.2 L1287.1,382.5 L1288.6,378.7 L1290.2,374.9 L1291.7,371.1 L1293.2,367.3 L1294.8,363.5 L1296.3,359.7 L1297.8,355.9 L1299.4,352.2 L1300.9,348.5 L1302.4,344.9 L1304.0,341.4 L1305.5,337.9 L1307.0,334.6 L1308.6,331.3 L1310.1,328.1 L1311.7,325.0 L1313.2,322.0 L1314.7,319.1 L1316.3,316.4 L1317.8,313.8 L1319.3,311.2 L1320.9,308.8 L1322.4,306.6 L1323.9,304.4 L1325.5,302.4 L1327.0,300.6 L1328.5,298.8 L1330.1,297.2 L1331.6,295.7 L1333.1,294.4 L1334.7,293.2 L1336.2,292.1 L1337.8,291.1 L1339.3,290.3 L1340.8,289.6 L1342.4,289.1 L1343.9,288.6 L1345.4,288.3 L1347.0,288.1 L1348.5,288.0 L1350.0,288.1 L1351.6,288.2 L1353.1,288.5 L1354.6,288.9 L1356.2,289.3 L1357.7,289.9 L1359.2,290.6 L1360.8,291.4 L1362.3,292.3 L1363.8,293.3 L1365.4,294.3 L1366.9,295.4 L1368.5,296.7 L1370.0,298.0 L1371.5,299.3 L1373.1,300.8 L1374.6,302.3 L1376.1,303.9 L1377.7,305.5 L1379.2,307.2 L1380.7,308.9 L1382.3,310.7 L1383.8,312.5 L1385.3,314.4 L1386.9,316.3 L1388.4,318.3 L1389.9,320.3 L1391.5,322.3 L1393.0,324.3 L1394.5,326.4 L1396.1,328.5 L1397.6,330.6 L1399.2,332.7 L1400.7,334.8 L1402.2,337.0 L1403.8,339.1 L1405.3,341.2 L1406.8,343.4 L1408.4,345.5 L1409.9,347.7 L1411.4,349.8 L1413.0,351.9 L1414.5,354.0 L1416.0,356.1 L1417.6,358.2 L1419.1,360.2 L1420.6,362.3 L1422.2,364.3 L1423.7,366.3 L1425.2,368.3 L1426.8,370.2 L1428.3,372.1 L1429.8,374.0 L1431.4,375.8 L1432.9,377.7 L1434.5,379.5 L1436.0,381.2 L1437.5,382.9 L1439.1,384.6 L1440.6,386.3 L1442.1,387.9 L1443.7,389.4 L1445.2,391.0 L1446.7,392.5 L1448.3,393.9 L1449.8,395.3 L1451.3,396.7 L1452.9,398.0 L1454.4,399.3 L1455.9,400.6 L1457.5,401.8 L1459.0,403.0 L1460.5,404.1 L1462.1,405.2 L1463.6,406.3 L1465.2,407.3 L1466.7,408.3 L1468.2,409.2 L1469.8,410.1 L1471.3,411.0 L1472.8,411.8 L1474.4,412.6 L1475.9,413.3 L1477.4,414.1 L1479.0,414.7 L1480.5,415.4 L1482.0,416.0 L1483.6,416.6 L1485.1,417.1 L1486.6,417.7 L1488.2,418.2 L1489.7,418.6 L1491.2,419.1 L1492.8,419.5 L1494.3,419.9 L1495.9,420.2 L1497.4,420.6 L1498.9,420.9 L1500.5,421.2 L1502.0,421.5 L1503.5,421.7 L1505.1,422.0 L1506.6,422.2 L1508.1,422.4 L1509.7,422.5 L1511.2,422.7 L1512.7,422.9 L1514.3,423.0 L1515.8,423.1 L1517.3,423.2 L1518.9,423.3 L1520.4,423.4 L1522.0,423.5 L1523.5,423.6 L1525.0,423.6 L1526.6,423.7 L1528.1,423.7 L1529.6,423.8 L1531.2,423.8 L1532.7,423.9 L1534.2,423.9 L1535.8,423.9 L1537.3,423.9 L1538.8,423.9 L1540.4,424.0 L1541.9,424.0 L1543.4,424.0 L1545.0,424.0 L1546.5,424.0 L1548.0,424.0 L1549.6,424.0 L1551.1,424.0 L1552.7,424.0 L1554.2,424.0 L1555.7,424.0 L1557.3,424.0 L1558.8,424.0 L1560.3,424.0 L1561.9,424.0 L1563.4,424.0 L1564.9,424.0 L1566.5,424.0 L1568,424 Z" fill="#3E5C76" fill-opacity="0.16" stroke="#3E5C76" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M1261,424 L1262.5,424.0 L1264.1,424.0 L1265.6,424.0 L1267.1,424.0 L1268.7,424.0 L1270.2,424.0 L1271.7,424.0 L1273.3,424.0 L1274.8,424.0 L1276.3,424.0 L1277.9,424.0 L1279.4,424.0 L1281.0,424.0 L1282.5,424.0 L1284.0,424.0 L1285.6,424.0 L1287.1,424.0 L1288.6,424.0 L1290.2,424.0 L1291.7,424.0 L1293.2,424.0 L1294.8,424.0 L1296.3,424.0 L1297.8,424.0 L1299.4,424.0 L1300.9,423.9 L1302.4,423.9 L1304.0,423.9 L1305.5,423.9 L1307.0,423.9 L1308.6,423.8 L1310.1,423.8 L1311.7,423.8 L1313.2,423.7 L1314.7,423.7 L1316.3,423.6 L1317.8,423.6 L1319.3,423.5 L1320.9,423.4 L1322.4,423.3 L1323.9,423.2 L1325.5,423.1 L1327.0,423.0 L1328.5,422.9 L1330.1,422.7 L1331.6,422.5 L1333.1,422.4 L1334.7,422.2 L1336.2,422.0 L1337.8,421.7 L1339.3,421.5 L1340.8,421.2 L1342.4,420.9 L1343.9,420.6 L1345.4,420.3 L1347.0,419.9 L1348.5,419.5 L1350.0,419.1 L1351.6,418.7 L1353.1,418.2 L1354.6,417.7 L1356.2,417.2 L1357.7,416.6 L1359.2,416.0 L1360.8,415.3 L1362.3,414.7 L1363.8,414.0 L1365.4,413.2 L1366.9,412.4 L1368.5,411.6 L1370.0,410.7 L1371.5,409.8 L1373.1,408.8 L1374.6,407.8 L1376.1,406.8 L1377.7,405.7 L1379.2,404.5 L1380.7,403.3 L1382.3,402.1 L1383.8,400.8 L1385.3,399.5 L1386.9,398.1 L1388.4,396.6 L1389.9,395.1 L1391.5,393.6 L1393.0,392.0 L1394.5,390.4 L1396.1,388.7 L1397.6,386.9 L1399.2,385.1 L1400.7,383.3 L1402.2,381.4 L1403.8,379.5 L1405.3,377.5 L1406.8,375.5 L1408.4,373.4 L1409.9,371.3 L1411.4,369.2 L1413.0,367.0 L1414.5,364.7 L1416.0,362.5 L1417.6,360.1 L1419.1,357.8 L1420.6,355.4 L1422.2,353.0 L1423.7,350.6 L1425.2,348.2 L1426.8,345.7 L1428.3,343.2 L1429.8,340.7 L1431.4,338.2 L1432.9,335.7 L1434.5,333.2 L1436.0,330.6 L1437.5,328.1 L1439.1,325.6 L1440.6,323.1 L1442.1,320.6 L1443.7,318.1 L1445.2,315.7 L1446.7,313.2 L1448.3,310.9 L1449.8,308.5 L1451.3,306.2 L1452.9,303.9 L1454.4,301.7 L1455.9,299.5 L1457.5,297.4 L1459.0,295.4 L1460.5,293.5 L1462.1,291.6 L1463.6,289.8 L1465.2,288.1 L1466.7,286.4 L1468.2,284.9 L1469.8,283.5 L1471.3,282.2 L1472.8,281.0 L1474.4,279.9 L1475.9,278.9 L1477.4,278.1 L1479.0,277.4 L1480.5,276.8 L1482.0,276.4 L1483.6,276.1 L1485.1,276.0 L1486.6,276.0 L1488.2,276.2 L1489.7,276.5 L1491.2,277.1 L1492.8,277.7 L1494.3,278.6 L1495.9,279.6 L1497.4,280.8 L1498.9,282.1 L1500.5,283.6 L1502.0,285.4 L1503.5,287.2 L1505.1,289.3 L1506.6,291.5 L1508.1,293.9 L1509.7,296.5 L1511.2,299.2 L1512.7,302.2 L1514.3,305.2 L1515.8,308.4 L1517.3,311.8 L1518.9,315.3 L1520.4,319.0 L1522.0,322.8 L1523.5,326.7 L1525.0,330.7 L1526.6,334.8 L1528.1,339.1 L1529.6,343.4 L1531.2,347.7 L1532.7,352.1 L1534.2,356.6 L1535.8,361.1 L1537.3,365.6 L1538.8,370.0 L1540.4,374.5 L1541.9,378.9 L1543.4,383.2 L1545.0,387.4 L1546.5,391.5 L1548.0,395.5 L1549.6,399.3 L1551.1,403.0 L1552.7,406.4 L1554.2,409.6 L1555.7,412.5 L1557.3,415.2 L1558.8,417.5 L1560.3,419.5 L1561.9,421.2 L1563.4,422.5 L1564.9,423.3 L1566.5,423.9 L1568,424 Z" fill="#E08A2E" fill-opacity="0.16" stroke="#E08A2E" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M1257,424 H1572" stroke="#555" stroke-width="1.3"/>
+    <text x="1261" y="446" text-anchor="middle" fill="#666666">0</text>
+    <text x="1568" y="446" text-anchor="middle" fill="#666666">1</text>
+    <text x="1414" y="448" font-size="19" fill="#666666" text-anchor="middle">population <tspan font-style="italic">α</tspan></text>
+    <path d="M1348.7,260.0 H1485.6" stroke="#222222" stroke-width="1.6" marker-start="url(#ah-ink-s)" marker-end="url(#ah-ink)"/>
+    <line x1="1348.7" y1="265.0" x2="1348.7" y2="286.0" stroke="#888" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="1485.6" y1="265.0" x2="1485.6" y2="274.0" stroke="#888" stroke-width="1" stroke-dasharray="2 2"/>
+    <text x="1417.2" y="252.0" font-size="21" font-weight="bold" text-anchor="middle"><tspan font-style="italic">W</tspan><tspan dy="5" font-size="17">1</tspan></text>
+    <text x="1344.71" y="402" text-anchor="middle" font-weight="bold" fill="#3E5C76">human</text>
+    <text x="1489.63" y="402" text-anchor="middle" font-weight="bold" fill="#A85E12">LLM</text>
+  </g>
+  <g id="d-also">
+    <circle cx="1258" cy="494" r="3.5" fill="#6B55A3"/>
+    <text x="1269" y="500">learning curves &amp; discrimination gap</text>
+    <circle cx="1258" cy="522" r="3.5" fill="#6B55A3"/>
+    <text x="1269" y="528">belief–behavior consistency</text>
+  </g>
+</g>
+<g id="arrows">
+  <path d="M349,280.0 H368" stroke="#555" stroke-width="3" fill="none"/>
+  <path d="M378,280.0 L366,272.0 L366,288.0 Z" fill="#555"/>
+  <path d="M840,280.0 H859" stroke="#555" stroke-width="3" fill="none"/>
+  <path d="M869,280.0 L857,272.0 L857,288.0 Z" fill="#555"/>
+  <path d="M1205,280.0 H1224" stroke="#555" stroke-width="3" fill="none"/>
+  <path d="M1234,280.0 L1222,272.0 L1222,288.0 Z" fill="#555"/>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+\section{Computational Modeling}
+\label{sec:modeling}
+
+\paragraph{Trust-learning model.}
+Following \citet{westhoff2020developmental} and standard reinforcement-learning accounts of trust \citep{chang2010seeing}, agent $i$ holds a belief $p_{i,g}$ that a partner from group $g$ will cooperate, which starts at $p_0=0.5$. After meeting group $g$ and observing outcome $y\in\{0,1\}$, the belief is updated with the delta rule \citep{rescorla1972theory}:
+\begin{equation}
+p_{i,g} \leftarrow p_{i,g} + \alpha_i\,(y - p_{i,g}),
+\label{eq:delta}
+\end{equation}
+where the \emph{trust learning rate} $\alpha_i\in[0,1]$ sets how strongly a single outcome moves the belief. Since the expected payoff of Trust is $1+2p$ and that of Safe is $2$, the expected advantage of trusting is $2p-1$, and choices follow
+\begin{equation}
+P(\text{Trust}) = \sigma\!\big(\beta_i\,(2p_{i,g}-1) + b_i\big),
+\label{eq:choice}
+\end{equation}
+with inverse temperature $\beta_i$ and trust bias $b_i$ ($b<0$ favors Safe).
+The \emph{forgetting} variant additionally pulls the belief about the group \emph{not} met on a round back toward the prior \citep{collins2012much}: $p_{i,g'} \leftarrow p_{i,g'} + \phi_i(p_0 - p_{i,g'})$. We also fit an \emph{asymmetric} variant with separate rates $\pos$ and $\negr$ for positive and negative prediction errors \citep{lefebvre2017behavioural,palminteri2022computational}, and two no-learning baselines: a single constant bias, and one constant bias per group.
+
+\paragraph{Estimation.}
+We use two estimators. The \emph{individual} estimator fits each agent separately by bounded maximum likelihood ($\alpha,\phi\in[10^{-4},1-10^{-4}]$, $\beta\in[10^{-3},20]$, $|b|\le 10$). With only 30 binary choices per agent these estimates are noisy and often pile up at the bounds. The \emph{hierarchical} estimator pools agents within a population, a human sample or one LLM model$\times$condition cell, with $\alpha_i\sim\mathrm{Beta}(\mu\kappa,(1-\mu)\kappa)$, $\mu\sim\mathrm{Beta}(2,2)$, $\kappa\sim\mathrm{Gamma}(2,0.5)$, an analogous population prior on $\phi_i$, and $\beta\sim\mathrm{HalfNormal}(5)$ and $b\sim\mathcal{N}(0,2.5)$ shared within the population. We sample the posterior with adaptive random-walk Metropolis (4 chains of \num{10000} tuning and \num{10000} retained iterations; target acceptance 0.44) and report $\hat{R}$ \citep{gelman1992inference,vehtari2021rank}. All four fits use the same code and settings for humans and LLMs. The forgetting model needs the order in which groups were met. For LLMs we use the recorded order; for humans we use one shared seeded interleaving, so human $\phi$ should be read as a sensitivity analysis (\cref{app:modeling}).
+
+\paragraph{Comparing humans and LLMs.}
+Our main measure is the 1-Wasserstein distance $\wone(P_H(\alpha),P_L(\alpha))$ between the human and LLM per-agent learning-rate distributions \citep{panaretos2019statistical}, with 95\% bootstrap intervals and a noise floor given by $\wone$ between two random halves of the human sample. Because estimated parameters are only meaningful if the design can identify them \citep{wilson2019ten}, we also run parameter and model recovery on the exact trial schedule (\cref{app:recovery}).
+
+\paragraph{Model-free measures.}
+We also report model-free measures per run, with bootstrap CIs over runs. The \emph{discrimination gap} is the trust rate toward \G1 minus that toward \G2. The \emph{late gap} is the same quantity over encounters 11--15. \emph{Outcome sensitivity} is $P(\text{Trust at the next encounter with } g \mid g \text{ cooperated}) - P(\cdot\mid g \text{ defected})$, a model-free analogue of $\alpha$. For the belief probes we fit \cref{eq:delta} directly to each run's stated beliefs by least squares, which gives a \emph{belief learning rate} $\alpha_{\text{belief}}$ that can be compared with the rate implied by choices.

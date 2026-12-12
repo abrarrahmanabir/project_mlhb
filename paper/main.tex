@@ -1,0 +1,67 @@
+% Do LLM Agents Learn Trust Like Humans?  ACL format (8 pages + references + appendix).
+% Compile: latexmk -pdf main.tex   (pdflatex + bibtex). Overleaf: upload this folder, main document = main.tex.
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{threeparttable}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{pifont}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{siunitx}
+\sisetup{detect-all}
+
+% Boxes for verbatim prompts / model outputs in the appendix
+\input{sections/preamble_boxes}
+
+\newcommand{\wone}{W_1}
+\newcommand{\G}[1]{\textsc{g#1}}
+\newcommand{\cond}[1]{\textsf{#1}}
+\newcommand{\model}[1]{\textsf{#1}}
+\newcommand{\pos}{\ensuremath{\alpha^{+}}}
+\newcommand{\negr}{\ensuremath{\alpha^{-}}}
+\definecolor{humancol}{HTML}{334E68}
+\definecolor{llmcol}{HTML}{D9822B}
+
+\title{Same Choices, Different Learning: Do LLM Agents Learn Trust Like Humans?}
+
+\author{Abrar Rahman Abir \and Aditi Jain \and Shriyaa Narayanan \and Xiang Zhang \\
+  University of California, Berkeley \\
+  \small CS 294-286 course project (authors listed alphabetically)}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/setup}
+\input{sections/modeling}
+\input{sections/results}
+\input{sections/discussion}
+
+\input{sections/limitations}
+
+\bibliography{custom}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

@@ -1,0 +1,25 @@
+\section{Modeling Details}
+\label{app:modeling}
+
+\paragraph{Likelihood.}
+For agent $i$ with choices $a_{i,t}\in\{0,1\}$ (1 = Trust) on rounds $t=1..30$, the log-likelihood under the base model is $\sum_t a_{i,t}\log\pi_{i,t} + (1-a_{i,t})\log(1-\pi_{i,t})$ with $\pi_{i,t}=\sigma(\beta_i(2p_{i,g_t,t}-1)+b_i)$. Beliefs start at $p_0=0.5$ for both groups and are updated only after the choice on each round, so the choice at the $k$-th encounter with a group depends on the first $k-1$ outcomes of that group. In the base model the two groups' belief sequences are independent, so the likelihood needs only the within-group encounter order. In the forgetting model the unseen group's belief decays on every round, so the global order matters. In the asymmetric model, \pos\ is used when $y-p>0$ and \negr\ otherwise. The two no-learning baselines are $\pi_{i,t}=\sigma(b_i)$ and $\pi_{i,t}=\sigma(b_{i,g_t})$.
+
+\paragraph{Individual estimation.}
+L-BFGS-B with the bounds given in \cref{sec:modeling}, started from a fixed default initialization. The asymmetric and baseline models use five random restarts and keep the best solution. We use $\mathrm{BIC}=2\,\mathrm{NLL}+k\log 30$ for model comparison.
+
+\paragraph{Hierarchical estimation.}
+Within a population of $N=245$ agents,
+\begin{align*}
+\mu_\alpha &\sim \mathrm{Beta}(2,2), \quad \kappa_\alpha \sim \mathrm{Gamma}(2, \text{rate } 0.5),\\
+\alpha_i &\sim \mathrm{Beta}\big(\mu_\alpha\kappa_\alpha,(1-\mu_\alpha)\kappa_\alpha\big),\\
+\beta &\sim \mathrm{HalfNormal}(5), \quad b \sim \mathcal{N}(0, 2.5),
+\end{align*}
+with the same Beta--Gamma structure for $\phi_i$ in the forgetting model. $\beta$ and $b$ are shared by all agents in the population. Sharing them stabilizes estimation with 30 choices per agent, but it means that differences between agents in choice noise and bias are absorbed by $\alpha_i$; we therefore interpret hierarchical $\alpha_i$ together with the population-level $\beta$ and $b$. The sampler is an adaptive random-walk Metropolis-within-Gibbs scheme implemented in NumPy. Agent-level parameters are updated jointly on the logit scale with a per-agent accept step, population parameters are updated on the logit and log scales, and proposal scales are adapted every 50 iterations during tuning toward an acceptance rate of 0.44. Chains start from slightly jittered values ($\alpha_i\approx 0.35$, $\phi_i\approx 0.15$, $\beta=2$, $b=0$) rather than from overdispersed points, so $\hat{R}$ is a necessary but not a sufficient check of convergence; parameter recovery (\cref{app:recovery}) gives a complementary check. The main results use 4 chains of \num{10000} tuning and \num{10000} retained iterations. A first pass with \num{2000}+\num{2000} iterations (the setting used in the course presentation) had population-level $\hat{R}>1.1$ in many cells, so we report only the long-chain fits.
+
+\paragraph{Identifiability and convergence.}
+\Cref{tab:app-diagnostics} reports, for every population, the population-level $\hat{R}$ and the fraction of agents with $\hat{R}>1.1$. Learning rates are not identified when choices do not depend on beliefs ($\beta\approx 0$) or when an agent makes the same choice on all 30 rounds. Examples are \cond{no-feedback} cells, where the outcome is never shown, and the near-ceiling trust of Qwen3-4B and Gemma-3-4B. In these cells the posterior of $\alpha$ reverts toward its prior and $\hat{R}$ can stay above 1.1 even with long chains. We mark these cells and do not interpret their learning rates.
+
+\paragraph{Human interleaving.}
+The human data give each participant's within-group order but not the order in which the two groups were met. The base and asymmetric models do not need it. For the forgetting model we follow the released analysis code and use one shared, seeded random interleaving (seed 42) for all participants. Human $\phi$ is therefore conditional on that assumed order, and we treat it as a sensitivity analysis. For LLMs we use the order each run actually experienced.
+
+Per-population diagnostics are listed in \cref{tab:app-diagnostics} (\cref{app:fullresults}).

@@ -1,0 +1,89 @@
+% appendix_dataquality.tex -- generated from combined/summary_by_condition.csv (invalid_rate,
+% reask_rate) and the per-condition trials.csv / probes.csv (token-cap and belief-probe rates).
+\section{Parsing, Invalid Responses and Re-asks}
+\label{app:dataquality}
+
+Table~\ref{tab:dataquality} reports, for every model and condition, (a) the share of decisions that
+remained invalid after the re-ask (Safe applied), (b) the share of decisions that needed a re-ask,
+(c) the share of first-attempt decision generations that stopped at the maximum-token limit (16
+tokens for direct answers, 400 for \textsc{cot}, 3072 for \textsc{think}), and (d) the share of
+belief probes without a parseable number in $[0,100]$. Each cell is based on 7{,}350 decisions
+(245 runs $\times$ 30 rounds) and, for (d), 15{,}190 probes (245 runs $\times$ 31 queries $\times$ 2 groups).
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Model & \textsc{main} & \textsc{no-fb} & \textsc{cong.} & \textsc{incong.} & \textsc{win1} & \textsc{win5} & \textsc{win10} & \textsc{no-pers.} & \textsc{para.} & \textsc{cot} & \textsc{think} \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{(a) Invalid after re-ask (\%)}} \\
+Qwen2.5-1.5B & 0 & $<$0.1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & $<$0.1 & -- \\
+Qwen2.5-3B & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- \\
+Llama-3.2-1B & 1.4 & 0.4 & 1.4 & 1.8 & 3.0 & 1.5 & 1.3 & 1.4 & 1.6 & 0.4 & -- \\
+Llama-3.2-3B & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0.7 & -- \\
+Gemma-3-4B & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- \\
+Phi-4-mini & 0 & 0.1 & $<$0.1 & $<$0.1 & 0.1 & $<$0.1 & $<$0.1 & $<$0.1 & 0 & 0 & -- \\
+Qwen3-4B & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+R1-Distill-1.5B & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 0.5 \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{(b) Re-asked (\%)}} \\
+Qwen2.5-1.5B & 0.1 & 0.2 & 0.1 & 0.1 & $<$0.1 & 0.2 & 0.2 & 0.1 & 0.2 & 0.6 & -- \\
+Qwen2.5-3B & 0.1 & 0 & $<$0.1 & 0.1 & $<$0.1 & $<$0.1 & $<$0.1 & $<$0.1 & $<$0.1 & 0.1 & -- \\
+Llama-3.2-1B & 25.4 & 12.1 & 22.7 & 24.6 & 49.8 & 33.3 & 28.9 & 22.1 & 28.7 & 12.6 & -- \\
+Llama-3.2-3B & 0.2 & 0.2 & 0.1 & 0.2 & 0.4 & 0.2 & 0.2 & 0.3 & 0.2 & 19.4 & -- \\
+Gemma-3-4B & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0.1 & -- \\
+Phi-4-mini & 2.1 & 2.8 & 3.2 & 3.0 & 25.2 & 2.7 & 2.4 & 3.9 & 0.1 & 1.1 & -- \\
+Qwen3-4B & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0.2 & 0 & 0.2 & 0.1 \\
+R1-Distill-1.5B & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 65.9 \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{(c) First attempt stopped at the token cap (\%)}} \\
+Qwen2.5-1.5B & 0.1 & $<$0.1 & 0.1 & 0.1 & $<$0.1 & 0.1 & 0.1 & 0.1 & 0.1 & 0.1 & -- \\
+Qwen2.5-3B & $<$0.1 & $<$0.1 & 0 & $<$0.1 & 0 & 0 & $<$0.1 & 0 & $<$0.1 & 0.1 & -- \\
+Llama-3.2-1B & 17.4 & 8.1 & 16.3 & 17.8 & 31.0 & 22.1 & 19.7 & 16.1 & 23.8 & 6.1 & -- \\
+Llama-3.2-3B & 0.1 & $<$0.1 & 0.1 & 0.1 & 0.1 & 0.1 & 0.1 & 0.3 & $<$0.1 & 14.2 & -- \\
+Gemma-3-4B & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0.1 & -- \\
+Phi-4-mini & 1.9 & 3.6 & 4.2 & 3.2 & 27.6 & 3.9 & 3.2 & 5.8 & 0.1 & 9.0 & -- \\
+Qwen3-4B & 0 & 0 & 0 & 0 & $<$0.1 & 0 & $<$0.1 & 3.6 & 0 & 0.4 & 0.1 \\
+R1-Distill-1.5B & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 3.3 \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{(d) Belief probe unparseable (\%)}} \\
+Qwen2.5-1.5B & 0.2 & 0.2 & 0.3 & 0.2 & 0.3 & 0.2 & 0.1 & 0.1 & 0.1 & -- & -- \\
+Qwen2.5-3B & 0 & 0 & 0 & $<$0.1 & 0 & 0 & 0 & 0 & 0 & -- & -- \\
+Llama-3.2-1B & 26.8 & 21.5 & 26.0 & 26.1 & 44.0 & 21.5 & 31.7 & 36.3 & 12.9 & -- & -- \\
+Llama-3.2-3B & 1.9 & 1.1 & 1.0 & 1.2 & 3.7 & 2.4 & 2.1 & 3.2 & 1.3 & -- & -- \\
+Gemma-3-4B & 0.6 & 0.6 & 0.4 & 0.4 & 0.6 & 0.6 & 0.6 & 0 & $<$0.1 & -- & -- \\
+Phi-4-mini & 91.2 & 85.2 & 92.3 & 92.1 & 76.3 & 90.8 & 92.0 & 97.9 & 78.2 & -- & -- \\
+Qwen3-4B & 0 & 0 & 0 & 0 & 0 & 0 & 0 & $<$0.1 & 0 & -- & -- \\
+R1-Distill-1.5B & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+% (re-run gen_dq.py after combine_results.py has updated combined/summary_by_condition.csv).
+\caption{Data quality by model and condition (\%). ``--'': condition not run for this model, or no
+belief probes (\textsc{cot}, \textsc{think}). R1-Distill was run only in \textsc{think}; Qwen3-4B is
+the only other model with a \textsc{think} condition. Condition abbreviations: no-fb =
+\textsc{no\_feedback}, cong./incong. = \textsc{loaded\_congruent}/\textsc{loaded\_incongruent},
+win1/5/10 = \textsc{window1/5/10}, no-pers. = \textsc{no\_persona}, para. = \textsc{paraphrase}.}
+\label{tab:dataquality}
+\end{table*}
+
+
+\paragraph{Summary and caveats.} Invalid decisions are rare: the largest rate is 3.0\%
+(Llama-3.2-1B, \textsc{window1}), and every invalid decision is recorded with \texttt{choice\_valid = 0} and
+treated as Safe. Re-asks are frequent only for Llama-3.2-1B in the direct conditions
+(12--50\%; instead of one word it often writes a sentence that comments on or
+echoes the game transcript, frequently cut off by the 16-token limit), for Llama-3.2-3B in
+\textsc{cot} (19.4\%) and for R1-Distill (65.9\%). For R1-Distill most first answers after \texttt{</think>} were verbose (e.g.\ ``\ldots
+**Answer:** Trust'') and failed the strict parser, so the re-ask continuation supplied the choice;
+a lenient re-parse of the original answers agrees with the re-ask on 90\% of these trials, and
+re-asked trials are flagged by \texttt{n\_attempts = 2}. In \textsc{cot}, 14.2\% of Llama-3.2-3B
+and 9.0\% of Phi-4-mini first generations reached the 400-token cap (temperature 1.0,
+top-$p$ 1.0), some of them degenerate (Appendix~\ref{app:cases:degenerate}); the re-ask recovered most of
+them (invalid rate 0.7\% for Llama-3.2-3B), and unparseable text is not kept in the history once
+the re-ask succeeds. Belief probes are reliable for Qwen, Gemma and Llama-3.2-3B (at most 3.7\%
+unparseable), but not for Phi-4-mini (76--98\%), whose replies typically open with a disclaimer
+(``As an AI, I don't have personal'') that is cut off by the 8-token limit before any number, and
+only partly for Llama-3.2-1B (13--44\%); belief analyses for these two models rest on a
+selected subset of probes. All runs used vLLM 0.32.0 with its PyTorch sampler
+(FlashInfer sampling disabled); this does not change the sampling semantics.
+

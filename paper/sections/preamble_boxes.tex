@@ -1,0 +1,51 @@
+% preamble_boxes.tex -- box environments for the prompt / case-study appendices.
+% \input this file in the preamble (after \documentclass and the ACL style).
+% Requires: T1 font encoding (the ACL template already loads it; repeating it is harmless),
+%           xcolor, tcolorbox (libraries: breakable, skins), booktabs, tabularx, graphicx.
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+
+% Subtle role colours (background / frame).
+\definecolor{tgSysBg}{HTML}{F4F1FA}\definecolor{tgSysFr}{HTML}{7A68A6}
+\definecolor{tgUserBg}{HTML}{EEF4FB}\definecolor{tgUserFr}{HTML}{4C78A8}
+\definecolor{tgAsstBg}{HTML}{EEF7EF}\definecolor{tgAsstFr}{HTML}{4E8F57}
+\definecolor{tgProbeBg}{HTML}{FFF7E8}\definecolor{tgProbeFr}{HTML}{B7832F}
+\definecolor{tgNoteBg}{HTML}{F5F5F5}\definecolor{tgNoteFr}{HTML}{8A8A8A}
+
+\tcbset{
+  tgbase/.style={enhanced, breakable, boxrule=0.4pt, arc=1.2pt,
+    left=3pt, right=3pt, top=2pt, bottom=2pt, boxsep=1pt,
+    before skip=3pt, after skip=3pt,
+    fonttitle=\scriptsize\sffamily\bfseries, toptitle=0.5pt, bottomtitle=0.5pt,
+    coltitle=white,
+    fontupper=\scriptsize\ttfamily,
+    before upper={\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}}},
+  tgrole/System/.style={colback=tgSysBg, colframe=tgSysFr},
+  tgrole/User/.style={colback=tgUserBg, colframe=tgUserFr},
+  tgrole/Assistant/.style={colback=tgAsstBg, colframe=tgAsstFr},
+  tgrole/Probe/.style={colback=tgProbeBg, colframe=tgProbeFr},
+  tgrole/Note/.style={colback=tgNoteBg, colframe=tgNoteFr},
+}
+
+% A whole prompt (e.g. a system prompt or a persona), verbatim text.
+\newtcolorbox{promptbox}[1]{tgbase, colback=white, colframe=black!55, title={#1}}
+% A model output (verbatim, possibly trimmed with [...]).
+\newtcolorbox{responsebox}[1]{tgbase, colback=tgAsstBg, colframe=tgAsstFr, title={#1}}
+% Behavioural data (choices, outcomes, belief probes) derived from the logs.
+\newtcolorbox{databox}[1]{tgbase, colback=tgNoteBg, colframe=tgNoteFr, title={#1}}
+
+% One conversation turn: \turn[optional title]{Role}{verbatim text}
+% Role is one of System, User, Assistant, Probe, Note (selects the colour).
+\newcommand{\turn}[3][]{%
+  \begin{tcolorbox}[tgbase, tgrole/#2, title={\ifx\relax#1\relax #2\else #1\fi}]#3\end{tcolorbox}}
+
+% Elision marker between turns, e.g. \elision{[\ldots{} rounds 5--29 omitted \ldots]}
+\newcommand{\elision}[1]{\par{\centering\scriptsize\itshape\color{black!60}#1\par}\vspace{2pt}}
+% Marks inside verbatim text: trimmed passages and replaced non-Latin characters.
+\newcommand{\trimmark}{\textcolor{black!45}{[\ldots]}}
+\newcommand{\cpmark}[1]{\textcolor{black!45}{[U+#1]}}
