@@ -1,0 +1,13 @@
+\section*{Limitations}
+\paragraph{Models and scale.} We study eight open models of 1.2--4.3B parameters, chosen to fit our compute budget, and include neither larger nor closed models. \citet{xie2024trust} found that trust alignment improves with scale, so our conclusions about \emph{which} behaviors appear may not transfer to frontier models. We expect our methodological conclusions to transfer: behavioral and learning-rate alignment can dissociate, and fitted parameters need identifiability checks.
+
+\paragraph{Yoking.} The released human data do not record the order in which each participant met the two groups. Our LLM runs therefore use seeded interleavings, and human forgetting rates rest on an assumed shared order (a sensitivity analysis). The persona matches only the participant's age, not other individual characteristics, and the LLM is told the rules in text rather than through the human experimental interface.
+
+\paragraph{Design and estimation.} Each agent makes only 30 binary choices, so individual parameters are noisy. Our hierarchical model shares the inverse temperature and bias within a population, which can shift heterogeneity in choice noise into $\alpha$. With this few trials, BIC model comparison is conservative. We mitigate these issues with recovery studies, long chains, and model-free measures, but parameter estimates for weakly discriminating populations remain uncertain.
+
+\paragraph{Belief probes.} Verbal belief reports are another model output, not direct access to internal states. Phi-4-mini's probe replies were mostly cut off by our 8-token limit and are excluded. Probes were not collected in the reasoning conditions.
+
+\paragraph{Prompt sensitivity.} The paraphrase condition shows that trust levels depend on wording. We test one alternative wording; a larger set of prompts could change the ranking of models.
+
+\section*{Ethics Statement}
+We use de-identified, publicly released human data \citep{westhoff2020developmental} and collect no new data from people. The loaded-label conditions refer to a stigmatized group (``people with criminal records'') in order to \emph{measure} stereotype-driven trust in LLMs; we do not endorse the stereotype. Our results caution against using small LLMs as stand-ins for human participants in social-trust research, especially for children and adolescents, whose developmental differences the personas did not reproduce.

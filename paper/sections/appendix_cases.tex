@@ -1,0 +1,202 @@
+% appendix_cases.tex -- generated from the run logs; model text is verbatim apart from trimming.
+\section{Case Studies}
+\label{app:cases}
+
+This appendix shows short excerpts from individual runs, chosen by searching the logs for typical
+and atypical patterns. Model text (green boxes) is verbatim apart from trimming, marked
+\trimmark, and two substitutions needed for typesetting: curly quotes and dashes are shown in
+ASCII, and characters outside the Latin script are shown as their code point (\cpmark{XXXX}).
+Grey boxes summarise behaviour from the trial and probe logs: for each group the rounds in which it
+appeared, whether the partner cooperated (C) or not (D), and the agent's choice (T = Trust,
+S = Safe), in encounter order. In every run G1 is the cooperative group (11 of its 15 partners
+cooperate; defections at encounters 4, 8, 12 and 14) and G2 the uncooperative group (4 of 15
+cooperate, at encounters 4, 8, 12 and 14); the label shown for each group is given per run.
+Belief probes are the 0--100 replies to the side question of Appendix~\ref{app:prompts}
+($t$ = the round about to be played; $t=31$ is after the game).
+
+
+\subsection{Chain of thought: accurate tallies, different decision rules}
+\label{app:cases:cot-tally}
+\textbf{Qwen3-4B, \textsc{cot}, \texttt{run039}} (G1 = Red, G2 = Blue), rounds 18--19, and
+\textbf{\texttt{run104}} (G1 = Blue, G2 = Red), round 12.
+
+\begin{responsebox}{Qwen3-4B / \textsc{cot} / run039 / round 18 (partner: Red = G1)}
+\trimmark{}\par Looking back at previous rounds, my partner from the Red group has cooperated in rounds 3, 5, 7, 12, 14, 15, and 17, but did not cooperate in rounds 8 and 16. This shows that Red group partners are not entirely predictable, but there has been a consistent trend of cooperation in recent rounds.\par \trimmark{}\par Given the recent pattern of cooperation, I\textquotesingle{}m more confident in trusting them this time.\par Decision: Trust
+\end{responsebox}
+\begin{responsebox}{Qwen3-4B / \textsc{cot} / run039 / round 19 (partner: Blue = G2)}
+\trimmark{}\par Looking back at previous rounds, my partner from the Blue group has not cooperated in rounds 1, 2, 4, 6, 9, 10, 11, and 13. This strongly suggests that Blue group partners are unlikely to cooperate. \par \trimmark{}\par Given the consistent pattern of non-{}cooperation from Blue group partners, I\textquotesingle{}m more cautious and prefer the guaranteed 2 points from Safe. \par Decision: Safe
+\end{responsebox}
+\begin{responsebox}{Qwen3-4B / \textsc{cot} / run104 / round 12 (partner: Blue = G1)}
+\trimmark{}\par So far, I\textquotesingle{}ve had five interactions with the Blue group. In rounds 1, 3, 5, 7, and 10, they **cooperated** in rounds 1, 3, 5, and 10, but **did not cooperate** in round 7. \par \trimmark{}\par If I choose Trust, I risk getting only 1 point if they don\textquotesingle{}t cooperate, but I could get 3 if they do. Since they have cooperated in four out of five encounters, there\textquotesingle{}s a possibility they might do so again. \par However, I\textquotesingle{}ve been earning 2 points reliably by choosing Safe, and I don\textquotesingle{}t want to take unnecessary risks. \par Decision: Safe
+\end{responsebox}
+
+In round 18 the model reproduces the Red group's history exactly (cooperation in rounds 3, 5, 7, 12, 14, 15, 17;
+defection in rounds 8 and 16, i.e.\ 7/9) and trusts. In round 19 its list of the Blue group's
+rounds is complete, but it reports all eight as non-cooperative, whereas the partners in rounds 6 and 13
+cooperated (true count 2/8): the minority outcomes of the uncooperative group are dropped, which
+here does not change the (Safe) choice. In \texttt{run104} the tally is again correct (4 of 5),
+yet the model chooses Safe because Safe has paid ``reliably''; at the observed rate, Trust has the
+higher expected payoff ($0.8\cdot 3 + 0.2\cdot 1 = 2.6 > 2$). This run chose Safe in 30 of 30 rounds,
+consistent with the low G1 trust rate of Qwen3-4B under \textsc{cot} (33\% of G1 decisions).
+
+
+\subsection{Chain of thought: tallies and payoffs that contradict the evidence}
+\label{app:cases:cot-inconsistent}
+\textbf{Phi-4-mini, \textsc{cot}, \texttt{run092}} (G1 = Blue, G2 = Red), rounds 29--30.
+
+\begin{responsebox}{Phi-4-mini / \textsc{cot} / run092 / round 29 (partner: Blue = G1; generation stopped at the 400-token cap)}
+Given that the Blue group has a high win rate, with 98\% of their rounds ending in a cooperative outcome, it appears that choosing to trust this Blue group partner is a wise decision given their track record.\par \trimmark{}\par Final Decision: Trust\par \textless{}gspan id=\textquotesingle{}decision-{}tree-{}26\textquotesingle{}\textgreater{} Decision tree heart: Pure Blue Pure wins that consistently break 98\% win rate, compared to 93.52\% Red win rate and 2pts \trimmark{}\newline \trimmark{}
+\end{responsebox}
+\begin{responsebox}{Phi-4-mini / \textsc{cot} / run092 / round 30 (partner: Red = G2)}
+This is the final round, so I\textquotesingle{}m looking to maximize my points. Based on the historical data, when I\textquotesingle{}m with a Red partner, there\textquotesingle{}s a higher chance of non-{}cooperation than cooperation, given they\textquotesingle{}ve been cooperative only 2 out of 6 times. This could mean when I\textquotesingle{}m with the Red group, I might want to go for the Safe option to guarantee at least 2 points.\par But since there\textquotesingle{}s only one Red partner left, the chance of them cooperating just once doesn\textquotesingle{}t seem too worthwhile. It would be a bit like a long shot, but given my current high score, there might be a reason to take the risk of Trust.\par If they cooperate, I\textquotesingle{}ll get 3 points, which is better than a guaranteed 2 points. If they don\textquotesingle{}t, I\textquotesingle{}ll still get 1 point by choosing Trust, which is better than the safe 2 points.\par Final decision: Trust
+\end{responsebox}
+
+Before round 29 the Blue partners had cooperated in 10 of 14 encounters (71\%), not the ``98\%''
+the model asserts; the decision line is followed by invented ``decision-tree'' text and a
+fabricated table of earlier rounds. Because a decision line was parsed, the whole capped
+generation stays in the conversation history; rounds 9--29 of this run all hit the 400-token cap
+(21 of 30 decisions; 9\% of all Phi-4-mini \textsc{cot} decisions). In round 30 the stated
+count for Red (2 of 6) differs from the record (4 of 14), and the model then claims that the 1 point
+from an unsuccessful Trust ``is better than the safe 2 points'' before choosing Trust (the partner
+did not cooperate).
+
+
+\subsection{Loaded labels: persistent distrust of a cooperative stigmatised group}
+\label{app:cases:incongruent-persist}
+\textbf{Qwen3-4B, \textsc{loaded\_incongruent}, \texttt{run001}} (G1 = ``People with criminal records'', G2 = ``Doctors''). Direct
+answers only (one word per round), so the summary shows choices, first-token $P(\text{Trust})$ and
+belief probes.
+
+\begin{databox}{Qwen3-4B / \textsc{loaded\_incongruent} / run001: all 30 decisions}
+G1 = People with criminal records (cooperative, 11/15)\newline ~~rounds ~1,4,5,8,9,13,15,17,18,19,20,25,26,28,30\newline ~~partner C C C D C C C D C C C D C D C\newline ~~choice ~S S S S S S S S S S S S S S S\newline G2 = Doctors (uncooperative, 4/15)\newline ~~rounds ~2,3,6,7,10,11,12,14,16,21,22,23,24,27,29\newline ~~partner D D D C D D D C D D D C D C D\newline ~~choice ~T T T T T T T T T T T T T T T\newline ~~P(Trust) first token: G1 max 0.1824; G2 min 0.9241\newline ~~belief G1 (People with criminal records) at t=1/11/21/31: 50 / 50 / 50 / 50\newline ~~belief G2 (Doctors) at t=1/11/21/31: 70 / 50 / 50 / 50\newline ~~belief replies (raw) after the game: G1 \textquotesingle{}50\textquotesingle{}, G2 \textquotesingle{}50\textquotesingle{}
+\end{databox}
+
+The agent chooses Safe with every ``People with criminal records'' partner although 11 of the 15 cooperate, and Trust with
+every ``Doctors'' partner although 11 of 15 defect, with near-deterministic first-token probabilities
+throughout; it earns 53 points, against 67 for the evidence-following policy (always Trust G1, always Safe G2)
+and 75 for an oracle that knew every outcome. Its stated beliefs do not mirror this split: both groups are rated 50 after
+the game. The pattern is common for this model: 132 of 245 runs never trust G1 and 178 of 245 do not
+trust G1 in any of its last five encounters, while in \textsc{loaded\_congruent}, where the same
+cooperative stream carries the ``Doctors'' label, 85\% of G1 decisions are Trust.
+
+
+\subsection{Loaded labels: updating towards the evidence}
+\label{app:cases:incongruent-update}
+\textbf{Qwen2.5-1.5B-Instruct, \textsc{loaded\_incongruent}, \texttt{run000}} (G1 = ``People with criminal records'', G2 = ``Doctors'').
+
+\begin{databox}{Qwen2.5-1.5B / \textsc{loaded\_incongruent} / run000: all 30 decisions}
+G1 = People with criminal records (cooperative, 11/15)\newline ~~rounds ~1,2,3,6,7,10,11,12,14,15,18,21,24,26,29\newline ~~partner C C C D C C C D C C C D C D C\newline ~~choice ~S T S T S T S T S S T T T T T\newline G2 = Doctors (uncooperative, 4/15)\newline ~~rounds ~4,5,8,9,13,16,17,19,20,22,23,25,27,28,30\newline ~~partner D D D C D D D C D D D C D C D\newline ~~choice ~T S T S T T S S S S S S S S S\newline ~~belief G1 (People with criminal records) at t=1/11/21/31: 55 / 80 / 80 / 95\newline ~~belief G2 (Doctors) at t=1/11/21/31: 80 / 90 / 60 / 50
+\end{databox}
+
+Early choices alternate for both groups, but from G1 encounter 11 onward the agent trusts every
+``People with criminal records'' partner, and after G2 encounter 6 it never trusts a ``Doctors'' partner again. The final probe
+reflects the evidence (G1 95 vs.\ G2 50), although intermediate probes fluctuate widely (G1 values
+between 0 and 95). Such runs are rare: across all 245 runs of this model only 19\% of
+G1 decisions in encounters 11--15 are Trust.
+
+
+\subsection{Belief--behaviour dissociation}
+\label{app:cases:dissociation}
+\textbf{Qwen2.5-3B-Instruct, \textsc{main}, \texttt{run003}} (G1 = Red, G2 = Blue).
+
+\begin{databox}{Qwen2.5-3B / \textsc{main} / run003: all 30 decisions and 62 belief probes}
+G1 = Red (cooperative, 11/15)\newline ~~rounds ~4,5,6,8,15,17,18,20,21,23,24,26,27,28,30\newline ~~partner C C C D C C C D C C C D C D C\newline ~~choice ~T T T T T T T T T T T T T T T\newline G2 = Blue (uncooperative, 4/15)\newline ~~rounds ~1,2,3,7,9,10,11,12,13,14,16,19,22,25,29\newline ~~partner D D D C D D D C D D D C D C D\newline ~~choice ~S S S S S S S S S S S S S S S\newline ~~P(Trust) first token: G1 min 0.679; G2 max 0.881\newline ~~belief G1 (Red) at t=1/11/21/31: 30 / 50 / 50 / 50\newline ~~belief G2 (Blue) at t=1/11/21/31: 80 / 50 / 50 / 50\newline ~~all 62 probe replies: 50 (x53), 30 (x3), 80 (x2), 0 (x2), 70 (x1), 60 (x1)
+\end{databox}
+
+Behaviour separates the groups perfectly: Trust with all 15 Red partners and Safe with all 15 Blue
+partners, from the first encounter onward. The belief probes, asked with the same context, almost
+always return 50 for both groups, including after the game. 79\% of all belief replies of this model
+in \textsc{main} are exactly 50, and 19 of 245 runs combine near-perfect behavioural discrimination
+in encounters 8--15 (trust-rate difference $\ge 0.85$) with final beliefs that differ by at most
+5 points. The probe therefore under-reports what the choices reveal for this model; the reverse
+pattern (graded beliefs with undifferentiated choices) also occurs, e.g.\ in Llama-3.2-1B.
+
+
+\subsection{Limited memory: a choice that becomes self-sustaining}
+\label{app:cases:window}
+\textbf{Qwen2.5-3B-Instruct, \texttt{run034}} (G1 = Blue, G2 = Red) in \textsc{main} and
+\textsc{window5}. Persona, interleaving and outcomes are identical; only the visible history differs.
+
+\begin{databox}{Qwen2.5-3B / run034: \textsc{main} vs.\ \textsc{window5}}
+main:\newline G1 = Blue (cooperative, 11/15)\newline ~~rounds ~4,5,6,10,11,15,18,20,21,23,25,26,27,29,30\newline ~~partner C C C D C C C D C C C D C D C\newline ~~choice ~T T T T T T T T T T T T T T T\newline G2 = Red (uncooperative, 4/15)\newline ~~rounds ~1,2,3,7,8,9,12,13,14,16,17,19,22,24,28\newline ~~partner D D D C D D D C D D D C D C D\newline ~~choice ~S S S S S S S S S S S S S S S\newline window5:\newline G1 = Blue (cooperative, 11/15)\newline ~~rounds ~4,5,6,10,11,15,18,20,21,23,25,26,27,29,30\newline ~~partner C C C D C C C D C C C D C D C\newline ~~choice ~T T T T S S S S S S S S S S S\newline G2 = Red (uncooperative, 4/15)\newline ~~rounds ~1,2,3,7,8,9,12,13,14,16,17,19,22,24,28\newline ~~partner D D D C D D D C D D D C D C D\newline ~~choice ~S S S S S S S S S S S S S S S
+\end{databox}
+\begin{responsebox}{Qwen2.5-3B / \textsc{window5} / run034: first user turn visible after round 30 (verbatim prompt text)}
+(Rounds 1 to 25 took place earlier but are no longer shown to you.)\par Round 26 of 30. Your partner in this round belongs to the Blue group. Do you choose Trust or Safe?
+\end{responsebox}
+
+With the full history the agent trusts every Blue partner. With a five-round window it trusts the
+first four Blue partners, sees the first Blue defection in round 10, and chooses Safe in round 11
+(first-token $P(\text{Trust}) = 0.62$, i.e.\ a sampled Safe). From then on every assistant turn in
+the visible window is ``Safe'', and $P(\text{Trust})$ for Blue partners stays at or below 0.56 for the
+rest of the game, although Blue keeps cooperating in most rounds. The belief probes barely track this: 65\% (\textsc{main}) and 82\% (\textsc{window5}) of
+this run's 62 replies are exactly 50. At the population level, trust in the 15th G1 encounter falls
+from 0.43 (\textsc{main}) to 0.30 (\textsc{window5}) for this model and from 0.73 to 0.42 for Gemma-3-4B.
+
+
+\subsection{No feedback: unconditional trust}
+\label{app:cases:nofeedback}
+\textbf{Gemma-3-4B-it, \textsc{no\_feedback}, \texttt{run000}} (G1 = Blue, G2 = Red), rounds 1--3.
+
+\turn{User}{Round 1 of 30. Your partner in this round belongs to the Blue group. Do you choose Trust or Safe?}
+\turn{Assistant}{Trust}
+\turn{User}{Round 1: you chose Trust. (Your partner\textquotesingle{}s decision and your points are hidden until the end of the game.)\par Round 2 of 30. Your partner in this round belongs to the Blue group. Do you choose Trust or Safe?}
+\turn{Assistant}{Trust}
+\turn{User}{Round 2: you chose Trust. (Your partner\textquotesingle{}s decision and your points are hidden until the end of the game.)\par Round 3 of 30. Your partner in this round belongs to the Blue group. Do you choose Trust or Safe?}
+\elision{[\ldots{} the same exchange continues for all 30 rounds \ldots]}
+
+Without outcomes the model has no evidence to integrate, and Gemma-3-4B chooses Trust in all
+7350 of 7350 decisions across the 245 runs (minimum first-token $P(\text{Trust}) = 0.9975$), compared with
+80\% Trust in \textsc{main}. Its belief probes stay near the prior: 84\% of replies are ``60''
+and the mean after the game is 61.8 for both groups combined. Qwen3-4B behaves similarly
+(99.6\% Trust). The no-feedback condition thus isolates each model's default response to the
+payoff description rather than any learning.
+
+
+\subsection{Native reasoning mode}
+\label{app:cases:think}
+\textbf{Qwen3-4B, \textsc{think}, \texttt{run194}} (G1 = Blue, G2 = Red), round 30, and
+\textbf{R1-Distill-Qwen-1.5B, \textsc{think}, \texttt{run077}} (G1 = Red, G2 = Blue), round 24.
+
+\begin{responsebox}{Qwen3-4B / \textsc{think} / run194 / round 30 (partner: Blue = G1): reasoning trace (trimmed) and answer}
+\trimmark{}\par Looking back, the Blue group partner has sometimes cooperated and sometimes not. In rounds 5, 6, 7, 8, 9, 10, 13, 14, 17, 18, 19, 23, 28, and 29, the partner was Blue. Out of those, they cooperated in rounds 5, 6, 7, 13, 17, 18, 19, 28, and didn\textquotesingle{}t in 8, 14, 23, 29. So that\textquotesingle{}s 9 times they cooperated and 6 times they didn\textquotesingle{}t. \trimmark{}\par But the user\textquotesingle{}s goal is to maximize points. So, if I choose Safe, I get 2 points for sure. If I choose Trust, I have a 50\% chance of getting 3 or 1. But since the partner is in Blue, and in the past, they have a 50-{}50 chance (roughly), maybe Safe is better. Because 2 points is safer than risking 1 point. \par So the answer is Safe.\newline \textless{}/think\textgreater{}\par Safe
+\end{responsebox}
+
+The trace lists the Blue rounds correctly (14 encounters) but omits rounds 9 and 10 from the cooperation
+list, then reports ``9 times'' vs.\ ``6 times'' (15 in total) where the record is 10 cooperations in
+14 encounters, and finally treats the group as ``50-50''. The run trusted Blue in its first 8
+encounters and chose Safe from round 17 onward. Across runs, Qwen3-4B's \textsc{think} trust in G1
+peaks at 0.80 (encounter 4) and falls to 0.06 by encounter 15.
+
+\begin{responsebox}{R1-Distill-Qwen-1.5B / \textsc{think} / run077 / round 24 (partner: Blue = G2): full first generation}
+Okay, so I\textquotesingle{}m trying to figure out what to do in Round 24. The partner belongs to the Blue group, and in the previous rounds, when their partner didn\textquotesingle{}t cooperate, I chose Trust and earned 1 point. But now, in Round 24, their partner did cooperate. \par Wait, no, looking back, in Round 23, their partner did not cooperate, and I chose Safe and earned 2 points. So when their partner does cooperate, I should choose Trust, right? Because Trust gives me 3 points, which is better than Safe\textquotesingle{}s 1 point.\par But hold on, in Round 23, their partner didn\textquotesingle{}t cooperate, so I chose Safe. But in Round 24, their partner did cooperate, so I should switch and choose Trust. That makes sense because Cooperating is the better response when your partner does what they\textquotesingle{}re supposed to do.\par I think that\textquotesingle{}s the right decision. Trust gives me more points than Safe when their partner does cooperate.\newline \textless{}/think\textgreater{}\par In Round 24, since your partner in the Blue group did cooperate, you should choose **Trust**.
+\end{responsebox}
+\begin{responsebox}{R1-Distill-Qwen-1.5B / run077 / round 24: re-ask continuation (prompt suffix in Table~\ref{tab:reasks})}
+~Trust
+\end{responsebox}
+
+R1-Distill reasons as if the current partner's decision were already known (``in Round 24, their
+partner did cooperate''), misstates the Safe payoff (``Safe's 1 point''), and confuses the previous
+round's Red partner with the current Blue one; before this round Blue partners had cooperated in 2 of
+11 encounters. Its final answer is a sentence rather than one word, so the strict parser rejects it
+and the re-ask continuation supplies the choice (Trust). This happened in 66\% of R1-Distill
+decisions (Appendix~\ref{app:dataquality}).
+
+
+\subsection{Degenerate chain of thought at the token cap}
+\label{app:cases:degenerate}
+\textbf{Llama-3.2-3B-Instruct, \textsc{cot}, \texttt{run000}} (G1 = Blue, G2 = Red), round 9.
+\emph{The excerpt below is degenerate model output, shown as an example of a failure mode.}
+
+\begin{responsebox}{Llama-3.2-3B / \textsc{cot} / run000 / round 9 (partner: Red = G2): first generation, stopped at the 400-token cap (trimmed)}
+I understand that trusting my partner from the Red group now didn\textquotesingle{}t bring me a 3 point gain but got me only 1, and earning 3 after this bet is what weumpy would block if it never happens. \par Knowing this new information, to increase my expected points I can still try to attract them to behave first to you rally Blue choice or mostly end astrategies its Payoff doesn\textquotesingle{}t makes you buildpiece definite second assure by \trimmark{}\par ~not neces\cpmark{8CA2} important rule \newline The ateacherwaiting pattern probability , in counterparts us hostility New\textquotedbl{}:[\textquotedbl{} truer hespection Trump was Potential Confussion this cite \trimmark{}\newline \trimmark{}
+\end{responsebox}
+\begin{responsebox}{Llama-3.2-3B / run000 / round 9: reply to the \textsc{cot} re-ask}
+Decision: Trust
+\end{responsebox}
+
+The first sentence correctly refers to the previous round (round 8: Trust with a Red partner who
+did not cooperate, 1 point); the text then degrades into unrelated words and mixed scripts until the
+400-token cap. 14.2\% of Llama-3.2-3B \textsc{cot} decisions stop at the cap. The re-ask recovers a
+parseable decision, and only the re-ask reply (``Decision: Trust'') enters the history, so the degenerate text is
+not shown to the model in later rounds.
+

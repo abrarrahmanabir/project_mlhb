@@ -1,0 +1,39 @@
+\section{Detailed Experimental Settings}
+\label{app:settings}
+
+\paragraph{Models and revisions.}
+\Cref{tab:app-models} lists the exact checkpoints. Llama and Gemma weights were loaded from the ungated \texttt{unsloth} mirrors, which redistribute the official weights unchanged. Each model is used with its own chat template. Qwen3-4B's thinking switch is set through the template (\texttt{enable\_thinking}); R1-Distill has no system role, so the system text is merged into the first user turn as its model card recommends.
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Tag} & \textbf{Hugging Face ID} & \textbf{Revision} & \textbf{Notes} \\
+\midrule
+qwen2.5-1.5b & \texttt{Qwen/Qwen2.5-1.5B-Instruct} & \texttt{989aa79} & \\
+qwen2.5-3b & \texttt{Qwen/Qwen2.5-3B-Instruct} & \texttt{aa8e725} & \\
+llama3.2-1b & \texttt{unsloth/Llama-3.2-1B-Instruct} & \texttt{5a8abab} & mirror of Meta weights \\
+llama3.2-3b & \texttt{unsloth/Llama-3.2-3B-Instruct} & \texttt{006f5dc} & mirror of Meta weights \\
+gemma3-4b & \texttt{unsloth/gemma-3-4b-it} & \texttt{bf46152} & mirror of Google weights; text-only use \\
+phi4-mini & \texttt{microsoft/Phi-4-mini-instruct} & \texttt{cfbefac} & \\
+qwen3-4b & \texttt{Qwen/Qwen3-4B} & \texttt{1cfa9a7} & \texttt{enable\_thinking} off except in \cond{think} \\
+r1-distill-qwen-1.5b & \texttt{deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B} & \texttt{ad9f0ae} & always thinks; system text merged into user turn \\
+\bottomrule
+\end{tabular}}
+\caption{Model checkpoints. Revisions are the first seven characters of the Hugging Face commit hash recorded at run time.}
+\label{tab:app-models}
+\end{table*}
+
+\paragraph{Inference engine.}
+All runs use vLLM~0.32.0 \citep{kwon2023efficient} with PyTorch~2.13 (CUDA~12.9) and Transformers~5.19 on a single NVIDIA A100 80GB per model. Engine settings were bf16, a maximum context of \num{20480} tokens, GPU memory utilization 0.85, and prefix caching enabled. Prefix caching does not change sampling semantics, but it makes replaying long conversations cheap, since all 245 runs advance one round at a time and share the system prompt. vLLM's PyTorch sampler was used (\texttt{VLLM\_USE\_FLASHINFER\_SAMPLER=0}), because the FlashInfer sampler needs a JIT compiler that was unavailable on the GPU nodes. This choice affects speed only.
+
+\paragraph{Decoding.}
+Decoding parameters for every request type are listed in \cref{tab:decoding} (\cref{app:prompts}). Every request carries its own seed, derived from the global seed 42, the model, the condition, the run, the round, and the request type, so each cell can be regenerated exactly with the same software stack.
+
+\paragraph{Run structure.}
+Within a cell, all 245 conversations advance in lock-step: at round $t$ the engine receives the 245 decision prompts, plus $2\times 245$ belief probes when probes are enabled, as one batch. Each run's interleaving is a seeded permutation of 15 \G1 and 15 \G2 rounds; the $k$-th encounter with a group always has the $k$-th outcome of that group's fixed sequence (\G1: 1,1,1,0,1,1,1,0,1,1,1,0,1,0,1; \G2: 0,0,0,1,0,0,0,1,0,0,0,1,0,1,0; 1 = cooperated). Blue/Red is assigned to \G1/\G2 by run parity. In the window conditions, earlier rounds are replaced by a one-line note that they took place but are no longer shown.
+
+\paragraph{Compute.}
+The 58 cells of the original design produced \num{1167886} generations, with \num{1.40}B prompt tokens (most served from the prefix cache) and \num{22.2}M completion tokens, in 4.4 A100-hours of generation time. Qwen3-4B in \cond{think} accounts for the largest share (1.8 hours). The two additional memory-window conditions (\cond{window-1}, \cond{window-10}; 14 cells) added \num{316579} generations in 0.43 A100-hours. In total, the study used \num{1484465} generations (\num{1.58}B prompt and \num{23.4}M completion tokens) and 4.8 A100-hours. All model fitting ran on CPUs: an individual fit of 245 agents takes 1--4 CPU-minutes, and a long-chain hierarchical fit about 5 CPU-minutes.

@@ -1,0 +1,27 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Population & Gap & Outc.\ sens. & Trust \\
+\midrule
+Humans (age) & $+$0.21$^{*}$ & $+$0.17$^{*}$ & $+$0.12 \\
+Qwen2.5-1.5B / main & $+$0.02 & $+$0.06 & $+$0.01 \\
+Qwen2.5-3B / main & $-$0.07 & $-$0.05 & $+$0.15$^{*}$ \\
+Llama-3.2-1B / main & $+$0.07 & $-$0.00 & $+$0.05 \\
+Llama-3.2-3B / main & $+$0.05 & $-$0.01 & $+$0.03 \\
+Gemma-3-4B / main & $+$0.04 & $+$0.14$^{*}$ & $-$0.22$^{*}$ \\
+Phi-4-mini / main & $-$0.04 & $-$0.05 & $-$0.07 \\
+Qwen3-4B / main & $-$0.03 & $-$0.04 & $+$0.04 \\
+Qwen2.5-1.5B / no-persona & $+$0.01 & $-$0.02 & $+$0.02 \\
+Qwen2.5-3B / no-persona & $+$0.05 & $-$0.02 & $-$0.03 \\
+Llama-3.2-1B / no-persona & $+$0.10 & $+$0.17$^{*}$ & $-$0.03 \\
+Llama-3.2-3B / no-persona & $+$0.00 & $+$0.04 & $+$0.03 \\
+Gemma-3-4B / no-persona & $+$0.08 & $+$0.13$^{*}$ & $-$0.06 \\
+Phi-4-mini / no-persona & $-$0.00 & $-$0.04 & $-$0.04 \\
+Qwen3-4B / no-persona & $+$0.11 & $+$0.13$^{*}$ & $-$0.02 \\
+\bottomrule
+\end{tabular}
+\caption{Spearman correlation of (persona) age with run-level discrimination gap, outcome sensitivity, and trust rate ($n=245$; $^{*}p<.05$). In \cond{no-persona} runs the yoked participant's age is never shown, so these rows serve as a null reference.}
+\label{tab:app-age}
+\end{table}

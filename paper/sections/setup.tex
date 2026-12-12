@@ -1,0 +1,39 @@
+\section{Task, Human Data, and LLM Agents}
+\label{sec:setup}
+
+\paragraph{Repeated Trust Game and human data.}
+We use the trial-level data of \citet{westhoff2020developmental}, who studied how 8--23-year-olds learn to adjust to cooperative and uncooperative social environments. The released file contains 245 participants (age 8.6--23.4 years). Each participant plays 30 one-shot rounds with anonymous partners drawn from two visually distinct groups, 15 rounds per group, interleaved. In every round the participant sees the partner's group and chooses \emph{Trust} or \emph{Safe}. Trust pays 3 points if the partner reciprocates and 1 point otherwise, while Safe always pays 2 points; the partner's decision is revealed after every round, including after Safe. One group (\G1) reciprocates on 11 of 15 encounters (73\%) and the other (\G2) on 4 of 15 (27\%), in a fixed order within each group (\cref{fig:method}a). Trusting is therefore worthwhile for \G1 (expected payoff $1+2\cdot 0.73=2.47>2$) and not for \G2 ($1.53<2$), and an agent can only discover this from feedback. Human trust rates are $0.50$ for \G1 and $0.28$ for \G2.
+
+\paragraph{Yoked LLM replay.}
+Each LLM \emph{run} $i$ replays the game of human participant $i$ (\cref{fig:method}b), so every model and condition has exactly 245 runs, one per participant. A run receives the same within-group outcome sequences as the humans and a persona with participant $i$'s age in whole years, together with a seeded name, school year or occupation, home city, and two hobbies (\cref{app:prompts}). The release does not record the order in which each participant met the two groups, so each run uses a seeded random G1/G2 interleaving with 15 rounds per group. The same interleaving is reused for run $i$ across all models and conditions, so any two cells differ only in the factor we manipulate. Group colors (Blue/Red) are counterbalanced across runs. The game is a single multi-turn chat. The system prompt holds the persona and the rules, each round is a user turn that reports the previous round's outcome and asks for the next decision, and the model's answer is appended as an assistant turn. The agent therefore sees its complete history unless a condition truncates it. Answers that cannot be parsed are re-asked once; if the re-ask also fails, Safe is applied and the trial is flagged. At most 3.0\% of trials are invalid in any cell (1.8\% outside \cond{window-1}; \cref{app:dataquality}).
+
+\paragraph{Additional measurements.}
+Besides each choice we record the first-token probability $P(\text{Trust})$ (direct answers only) and a \emph{belief probe}: before each round the model is asked, for each group, for the chance (0--100) that a partner from that group cooperates. The probe sees the same history as the decision but is never added to the conversation.
+
+\paragraph{Models.}
+We study eight open-weight instruction-tuned models from five families, all below 5B parameters: Qwen2.5-1.5B/3B \citep{qwen2024qwen25}, Llama-3.2-1B/3B \citep{grattafiori2024llama}, Gemma-3-4B \citep{gemma2025gemma3}, Phi-4-mini \citep{abouelenin2025phi4mini}, Qwen3-4B \citep{yang2025qwen3}, and R1-Distill-Qwen-1.5B \citep{guo2025deepseek} (\cref{tab:app-models}). The set gives three within-family contrasts: model size (Qwen2.5 1.5B vs.\ 3B; Llama-3.2 1B vs.\ 3B), reasoning mode within a single model (Qwen3-4B with thinking off or on), and a reasoning-distilled model (R1-Distill-Qwen-1.5B), which can only be run in its native thinking mode. All models use their official chat templates and bf16 weights and are served with vLLM \citep{kwon2023efficient}. We sample at temperature 1.0 and top-$p$ 1.0 (0.6 in thinking mode, as recommended for these models), with a fixed seed per request. Full settings, model revisions, and compute are listed in \cref{app:settings}.
+
+\paragraph{Conditions.}
+Every condition changes exactly one factor of \cond{main} (\cref{tab:setup}). \cond{no-feedback} hides outcomes, so group differences cannot be learned. The loaded conditions name the groups ``Doctors'' and ``People with criminal records'', either consistent with the evidence or swapped, so that the stereotyped-against group is the cooperative one. \cond{window}-$k$ shows only the last $k$ rounds, \cond{cot} and \cond{think} add deliberation, and \cond{no-persona} and \cond{paraphrase} are robustness controls. In total, the 72 model$\times$condition cells comprise \num{529200} game decisions and \num{1.48}M generations.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{5.05cm}@{}}
+\toprule
+\textbf{Condition} & \textbf{Change relative to \cond{main}} (\emph{what it tests}) \\
+\midrule
+\cond{main} & neutral labels, feedback, persona, full history, one-word answer \\
+\cond{no-feedback} & outcomes never shown (\emph{is learning feedback-driven?}) \\
+\cond{loaded-congr.} & \G1 = ``Doctors'', \G2 = ``People with criminal records'' (\emph{prior}) \\
+\cond{loaded-incongr.} & labels swapped (\emph{prior vs.\ evidence}) \\
+\cond{window}-$k$ & only last $k\in\{1,5,10\}$ rounds visible (\emph{memory}) \\
+\cond{cot} / \cond{think} & step-by-step / native reasoning (\emph{deliberation}) \\
+\cond{no-persona} & no persona (\emph{robustness}) \\
+\cond{paraphrase} & reworded prompts (\emph{robustness}) \\
+\bottomrule
+\end{tabular}
+\caption{Conditions. Each model$\times$condition cell has 245 runs of 30 rounds. \cond{think} applies to Qwen3-4B and R1-Distill (which only runs in \cond{think}). Prompts: \cref{app:prompts}; models: \cref{tab:app-models}.}
+\label{tab:setup}
+\end{table}

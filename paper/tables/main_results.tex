@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l ccccc ccc cc c@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Behavior (model-free)}} & \multicolumn{4}{c}{\textbf{Fitted parameters}} & \multicolumn{2}{c}{$\boldsymbol{\wone(\alpha)}$ \textbf{to humans}} & \textbf{Belief} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-11}\cmidrule(l){12-12}
+\textbf{Population} & Trust & Gap \scriptsize[95\% CI] & Late gap & Outc.\ sens. & $\tilde\alpha_{\text{ind}}$ & $\mu_\alpha$ & $\mu_\phi$ & $b$ & ind. & hier. & gap \\
+\midrule
+Humans & 0.39 & $+$0.23 \scriptsize[0.17, 0.28] & $+$0.24 & $+$0.11 & 0.06 & 0.03 & 0.05 & $-$0.55 & \textit{0.04} & \textit{0.01} & -- \\
+\midrule
+Qwen2.5-1.5B & 0.42 & $+$0.10 \scriptsize[0.01, 0.18] & $+$0.08 & $+$0.06 & 0.06 & 0.04 & 0.10 & $-$0.44 & 0.07 & 0.01 & $+$8.6 \\
+Qwen2.5-3B & 0.46 & $+$0.11 \scriptsize[0.05, 0.17] & $+$0.06 & $+$0.06 & 0.01 & 0.02 & 0.13 & $-$0.20 & 0.03 & 0.01 & $+$3.0 \\
+Llama-3.2-1B$^\dagger$ & 0.55 & $+$0.01 \scriptsize[$-$0.02, 0.04] & $+$0.02 & $+$0.03 & 0.01 & 0.42 & 0.58 & $+$0.17 & 0.06 & 0.39 & $+$2.4 \\
+Llama-3.2-3B & 0.67 & $+$0.25 \scriptsize[0.22, 0.28] & $+$0.24 & $+$0.24 & 0.29 & 0.22 & 0.35 & $+$0.83 & 0.17 & 0.19 & $+$10.3 \\
+Gemma-3-4B$^\dagger$ & 0.80 & $+$0.07 \scriptsize[0.04, 0.09] & $+$0.04 & $+$0.06 & 0.00 & 0.05 & 0.31 & $+$1.43 & 0.07 & 0.02 & $+$9.0 \\
+Phi-4-mini & 0.30 & $+$0.24 \scriptsize[0.20, 0.28] & $+$0.19 & $+$0.23 & 0.34 & 0.09 & 0.48 & $-$0.99 & 0.15 & 0.06 & -- \\
+Qwen3-4B$^\dagger$ & 0.93 & $+$0.03 \scriptsize[$-$0.01, 0.07] & $+$0.04 & $+$0.03 & 0.00 & 0.01 & 0.47 & $+$3.21 & 0.17 & 0.02 & $+$4.0 \\
+R1-Distill-1.5B (think) & 0.59 & $+$0.08 \scriptsize[0.05, 0.10] & $+$0.06 & $+$0.17 & 0.47 & 0.68 & 0.67 & $+$0.37 & 0.25 & 0.65 & -- \\
+\bottomrule
+\end{tabular}}
+\caption{Main condition (R1-Distill: \cond{think}). \emph{Gap}: trust toward \G1 minus \G2 (human value $+0.23$); \emph{late gap}: encounters 11--15; \emph{outc.\ sens.}: $P(\text{Trust}\mid\text{cooperated})-P(\text{Trust}\mid\text{defected})$ at the next encounter with the same group. $\tilde\alpha_{\text{ind}}$: median individual MLE; $\mu_\alpha,\mu_\phi$: hierarchical population means; $b$: hierarchical trust bias. $\wone$: distance between human and LLM per-agent $\alpha$ distributions (individual and hierarchical estimates); the human row (italics) gives the split-half noise floor. \emph{Belief gap}: final stated $P(\text{coop})$ for \G1 minus \G2 in points (not available for Phi-4-mini, whose probe replies are mostly unparseable, nor for humans). $^\dagger$: learning rate not identified ($>$50\% of runs make a single choice throughout, or population $\hat R>1.1$).}
+\label{tab:main}
+\end{table*}
