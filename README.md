@@ -126,4 +126,3 @@ The portable loader supports both the current human schema and future LLM trial 
 Each run records the resolved configuration, seed, source-column mapping, dataset SHA-256 checksum, software versions, hardware information, and environment variables. No train/validation/test split is used. Plots are PNG only.
 
 The repository retains the final comparison figure and compact result summaries. Large posterior arrays, duplicated canonical trial files, caches, and participant-level intermediate outputs are reproducible artifacts and are excluded from Git.
-
